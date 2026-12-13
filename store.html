@@ -345,6 +345,8 @@ footer p{color:#cbd6db;margin:6px auto;max-width:620px}
   ];
   var GOVERNORATES=["القاهرة","الجيزة","الإسكندرية","القليوبية","الشرقية","الدقهلية","الغربية","المنوفية","البحيرة","كفر الشيخ","دمياط","بورسعيد","الإسماعيلية","السويس","الفيوم","بني سويف","المنيا","أسيوط","سوهاج","قنا","الأقصر","أسوان","البحر الأحمر","الوادي الجديد","مطروح","شمال سيناء","جنوب سيناء"];
   var CART_KEY="anbaris_store_cart_v1", ORDERS_KEY="anbaris_store_orders_v1";
+  var SUPABASE_URL="https://qfmluryqtigtgaicsbum.supabase.co";
+  var SUPABASE_PUBLISHABLE_KEY="sb_publishable_zz-SXa0HVc4Mlv3XjNksZw_idXY2r5g";
   var cart={};
   try{ cart=JSON.parse(localStorage.getItem(CART_KEY)||"{}")||{}; }catch(e){ cart={}; }
   Object.keys(cart).forEach(function(id){ if(!PRODUCTS[id]||!(cart[id]>0)) delete cart[id]; });
@@ -471,7 +473,7 @@ footer p{color:#cbd6db;margin:6px auto;max-width:620px}
     var input=document.getElementById(id); if(input) input.setAttribute("aria-invalid",msg?"true":"false");
     return !msg;
   }
-  document.getElementById("checkoutForm").addEventListener("submit",function(e){
+  document.getElementById("checkoutForm").addEventListener("submit",async function(e){
     e.preventDefault();
     var t=totals(), formError=document.getElementById("formError"); formError.textContent="";
     if(!t.count){formError.textContent="السلة فاضية. ضيف باكدج الأول وبعدين كمّل الطلب.";document.getElementById("products").scrollIntoView({behavior:"smooth"});return;}
@@ -486,10 +488,38 @@ footer p{color:#cbd6db;margin:6px auto;max-width:620px}
     ok=setError("address",address.length>=8?"":"اكتب العنوان بالتفصيل")&&ok;
     if(!ok){formError.textContent="راجع البيانات اللي عليها تنبيه وكملها.";return;}
     var payment=document.querySelector('input[name="payment"]:checked').value;
-    var code="ANB-"+new Date().toISOString().slice(2,10).replace(/-/g,"")+"-"+Math.random().toString(36).slice(2,7).toUpperCase();
-    var order={code:code,createdAt:new Date().toISOString(),customer:{name:name,phone:phone,governorate:governorate,city:city,address:address,notes:document.getElementById("notes").value.trim()},payment:payment,
-      items:cartEntries().map(function(en){return {id:en.product.id,name:en.product.name,packs:en.product.packs,qty:en.qty,unitPrice:en.product.price,lineTotal:en.product.price*en.qty};}),
-      totalBeforeShipping:t.total,saving:t.save,status:"جديد — مستني التأكيد"};
+    var notes=document.getElementById("notes").value.trim();
+    var items=cartEntries().map(function(en){return {id:en.product.id,name:en.product.name,packs:en.product.packs,qty:en.qty,unitPrice:en.product.price,lineTotal:en.product.price*en.qty};});
+    var submitBtn=document.getElementById("submitOrder"), submitText=submitBtn.textContent;
+    submitBtn.disabled=true; submitBtn.textContent="جاري تسجيل الطلب..."; submitBtn.style.opacity=".7";
+    function makeCode(){return "ANB-"+new Date().toISOString().slice(2,10).replace(/-/g,"")+"-"+Math.random().toString(36).slice(2,7).toUpperCase();}
+    var code=makeCode(), saved=false;
+    for(var attempt=0;attempt<2&&!saved;attempt++){
+      try{
+        var response=await fetch(SUPABASE_URL+"/rest/v1/orders",{
+          method:"POST",
+          headers:{"apikey":SUPABASE_PUBLISHABLE_KEY,"Content-Type":"application/json","Prefer":"return=minimal"},
+          body:JSON.stringify({code:code,customer_name:name,phone:phone,governorate:governorate,city:city,address:address,notes:notes||null,payment:payment,items:items,total_before_shipping:t.total,saving:t.save,status:"new"})
+        });
+        if(response.ok){saved=true;break;}
+        if(response.status===409&&attempt===0){code=makeCode();continue;}
+        throw new Error("order_save_failed");
+      }catch(err){
+        if(attempt===1||err.message==="order_save_failed"){
+          submitBtn.disabled=false; submitBtn.textContent=submitText; submitBtn.style.opacity="1";
+          formError.textContent="الطلب ما اتسجلش. اتأكد من النت وحاول تاني، وبياناتك والسلة لسه موجودين.";
+          formError.scrollIntoView({behavior:"smooth",block:"center"});
+          return;
+        }
+      }
+    }
+    if(!saved){
+      submitBtn.disabled=false; submitBtn.textContent=submitText; submitBtn.style.opacity="1";
+      formError.textContent="الطلب ما اتسجلش. حاول تاني بعد شوية.";
+      return;
+    }
+    var order={code:code,createdAt:new Date().toISOString(),customer:{name:name,phone:phone,governorate:governorate,city:city,address:address,notes:notes},payment:payment,
+      items:items,totalBeforeShipping:t.total,saving:t.save,status:"جديد — مستني التأكيد"};
     var orders=[]; try{orders=JSON.parse(localStorage.getItem(ORDERS_KEY)||"[]")||[];}catch(err){orders=[];}
     orders.push(order); try{localStorage.setItem(ORDERS_KEY,JSON.stringify(orders));}catch(err){}
     var summary=order.items.map(function(i){return i.name+" × "+i.qty+" = "+money(i.lineTotal);}).join(" · ");
@@ -499,6 +529,7 @@ footer p{color:#cbd6db;margin:6px auto;max-width:620px}
       +'<p>هنأكد معاك الشحن وموعد التوصيل قبل تنفيذ الطلب. احتفظ برقم الطلب للمتابعة.</p>'
       +'<button class="btn btn-dark" type="button" id="copyOrder">انسخ تفاصيل الطلب</button>';
     box.classList.add("show");
+    submitBtn.disabled=false; submitBtn.textContent=submitText; submitBtn.style.opacity="1";
     cart={}; renderCart(); e.target.reset();
     document.getElementById("copyOrder").addEventListener("click",function(){
       var text="رقم الطلب: "+code+"\nالاسم: "+name+"\nالموبايل: "+phone+"\nالعنوان: "+governorate+" - "+city+" - "+address+"\nالمنتجات: "+summary+"\nالإجمالي قبل الشحن: "+money(order.totalBeforeShipping)+"\nالدفع: "+payment;
