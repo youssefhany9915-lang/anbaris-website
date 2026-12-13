@@ -63,6 +63,15 @@ h1{font-family:var(--font-display);font-size:clamp(2.2rem,6vw,4.2rem);line-heigh
 .choice .price{font-family:var(--font-lat);font-size:1.25rem;color:var(--ink)}
 .choice:has(input:checked){border-color:var(--fire);background:#fff7f3;box-shadow:0 0 0 3px rgba(183,55,31,.12)}
 .choice:has(input:focus-visible){outline:3px solid rgba(183,55,31,.35);outline-offset:2px}
+.options.payment-options{grid-template-columns:repeat(3,1fr)}
+.payment-choice{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-height:112px!important}
+.pay-badge{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:38px;padding:7px 12px;border-radius:12px;color:#fff;font-family:var(--font-lat);font-size:1.02rem;font-weight:900;line-height:1;letter-spacing:.01em;box-shadow:0 8px 18px rgba(38,51,61,.16)}
+.pay-badge.cod-badge{background:var(--ink);font-family:var(--font-ar);font-size:.98rem}
+.pay-badge.instapay-badge{background:linear-gradient(135deg,#5b2ee5 0%,#7b2ff7 48%,#00a6a6 100%)}
+.pay-badge.vodafone-badge{background:#e60000}
+.pay-badge .pay-mark{display:inline-grid;place-items:center;width:22px;height:22px;border:2px solid rgba(255,255,255,.92);border-radius:50%;font-size:.78rem;font-weight:900}
+.pay-badge.instapay-badge .pay-mark{border-radius:7px;background:rgba(255,255,255,.18)}
+@media(max-width:560px){.options.payment-options{grid-template-columns:1fr 1fr}.options.payment-options .payment-choice:first-child{grid-column:1/-1}.payment-choice{min-height:104px!important}.pay-badge{width:100%;padding-inline:8px;font-size:.94rem}}
 .badge{display:inline-block;background:var(--fire);color:#fff;border-radius:999px;padding:2px 9px;font-size:.75rem;font-weight:900;margin-bottom:5px}
 .summary{background:var(--soft);border:1px solid var(--line);border-radius:20px;padding:16px 18px;margin:20px 0}
 .summary-row{display:flex;justify-content:space-between;gap:16px;padding:4px 0}
@@ -259,16 +268,21 @@ footer p{color:#dbe4e8;margin:0 0 12px}
             </div>
             <div class="field full">
               <label>طريقة الدفع المفضلة</label>
-              <div class="options two">
-                <label class="choice">
-                  <input type="radio" name="payment" value="الدفع عند الاستلام" checked />
-                  <b>الدفع عند الاستلام</b>
+              <div class="options payment-options" role="radiogroup" aria-label="طريقة الدفع المفضلة">
+                <label class="choice payment-choice">
+                  <input type="radio" name="payment" value="cod" checked />
+                  <span class="pay-badge cod-badge">الدفع عند الاستلام</span>
                   <small>تدفع لما الطلب يوصلك</small>
                 </label>
-                <label class="choice">
-                  <input type="radio" name="payment" value="تحويل بعد تأكيد الطلب" />
-                  <b>تحويل بعد التأكيد</b>
-                  <small>هنبعت التفاصيل عند التأكيد</small>
+                <label class="choice payment-choice">
+                  <input type="radio" name="payment" value="instapay" />
+                  <span class="pay-badge instapay-badge" dir="ltr" aria-label="InstaPay"><span class="pay-mark" aria-hidden="true">⚡</span>InstaPay</span>
+                  <small>تفاصيل التحويل بتتبعت عند تأكيد الطلب</small>
+                </label>
+                <label class="choice payment-choice">
+                  <input type="radio" name="payment" value="vodafone_cash" />
+                  <span class="pay-badge vodafone-badge" dir="ltr" aria-label="Vodafone Cash"><span class="pay-mark" aria-hidden="true">V</span>Vodafone Cash</span>
+                  <small>تفاصيل التحويل بتتبعت عند تأكيد الطلب</small>
                 </label>
               </div>
             </div>
@@ -369,6 +383,8 @@ footer p{color:#dbe4e8;margin:0 0 12px}
     if(!ok){formError.textContent="راجع البيانات اللي عليها تنبيه وكملها.";return;}
 
     var pack=currentPack(), purpose=selected("purpose"), experience=selected("experience"), payment=selected("payment");
+    var paymentLabels={cod:"الدفع عند الاستلام",instapay:"InstaPay — تفاصيل التحويل عند تأكيد الطلب",vodafone_cash:"Vodafone Cash — تفاصيل التحويل عند تأكيد الطلب"};
+    var paymentLabel=paymentLabels[payment]||payment;
     var giftMessage=purpose==="هدية"?document.getElementById("giftMessage").value.trim():"";
     var customerNotes=document.getElementById("notes").value.trim();
     var notesParts=["الغرض: "+purpose,"أسلوب التجربة: "+experience];
@@ -414,7 +430,7 @@ footer p{color:#dbe4e8;margin:0 0 12px}
       return;
     }
 
-    var order={code:code,createdAt:new Date().toISOString(),customer:{name:name,phone:phone,governorate:governorate,city:city,address:address,notes:notes},payment:payment,items:items,totalBeforeShipping:pack.price,saving:pack.save,status:"جديد — مستني التأكيد"};
+    var order={code:code,createdAt:new Date().toISOString(),customer:{name:name,phone:phone,governorate:governorate,city:city,address:address,notes:notes},payment:payment,paymentLabel:paymentLabel,items:items,totalBeforeShipping:pack.price,saving:pack.save,status:"جديد — مستني التأكيد"};
     var orders=[]; try{orders=JSON.parse(localStorage.getItem(ORDERS_KEY)||"[]")||[];}catch(err){orders=[];}
     orders.push(order); try{localStorage.setItem(ORDERS_KEY,JSON.stringify(orders));}catch(err){}
 
