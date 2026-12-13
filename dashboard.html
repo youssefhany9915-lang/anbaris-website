@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>لوحة تحكم Anbaris</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:"Avenir Next Arabic";src:local("Avenir Next Arabic"),local("AvenirNextArabic-Regular"),local("Avenir Next");font-weight:400 600;font-display:swap}
+@font-face{font-family:"Avenir Next Arabic";src:local("Avenir Next Arabic Demi"),local("AvenirNextArabic-Demi"),local("Avenir Next Arabic Bold"),local("AvenirNextArabic-Bold");font-weight:700 900;font-display:swap}
+@font-face{font-family:"Banana";src:local("Banana"),local("Banana Regular");font-weight:400 900;font-display:swap}
+:root{--ar:"Avenir Next Arabic","League Spartan",sans-serif;--disp:"Banana","League Spartan",sans-serif;--lat:"League Spartan","Avenir Next Arabic",sans-serif;
+--bg:#0d0403;--panel:rgba(255,244,235,.055);--panel2:rgba(255,244,235,.09);--line:rgba(255,170,120,.16);--ink:#fff3e8;--mut:#d8b3a0;--fire:#e5320d;--org:#ff6a00;--gold:#ffb300;--ok:#3ddc97;--warn:#ffc24d;--grad:linear-gradient(92deg,#ffb300,#ff6a00 38%,#e5320d 72%,#8f1030);--r:20px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--ar);overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(900px 520px at 85% -10%,rgba(229,50,13,.34),transparent 60%),radial-gradient(700px 500px at 0% 110%,rgba(255,106,0,.18),transparent 60%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='62' viewBox='0 0 72 62'%3E%3Cpath d='M6 6 L30 6 L18 28 Z' fill='%23ff6a00' fill-opacity='0.06'/%3E%3Cpath d='M42 34 L66 34 L54 56 Z' fill='%23e5320d' fill-opacity='0.05'/%3E%3C/svg%3E");pointer-events:none;z-index:0}
+.lat{font-family:var(--lat)}
+.app{position:relative;z-index:1;display:grid;grid-template-columns:248px 1fr;min-height:100vh}
+aside{position:sticky;top:0;height:100vh;padding:22px 16px;border-inline-end:1px solid var(--line);background:rgba(20,6,4,.72);backdrop-filter:blur(18px);display:flex;flex-direction:column;gap:8px}
+.logo{width:168px;filter:drop-shadow(0 8px 22px rgba(229,50,13,.45))}
+.patch{align-self:flex-start;font-family:var(--lat);font-weight:800;letter-spacing:.14em;font-size:.72rem;padding:5px 12px;border-radius:999px;background:var(--grad);color:#fff;box-shadow:0 8px 22px rgba(229,50,13,.4)}
+nav{display:grid;gap:4px;margin-top:14px}
+nav button{display:flex;align-items:center;gap:11px;width:100%;text-align:right;background:none;border:0;color:var(--mut);font-family:var(--ar);font-weight:700;font-size:.98rem;padding:12px 14px;border-radius:14px;cursor:pointer;transition:.22s;min-height:44px}
+nav button i{width:9px;height:9px;background:currentColor;clip-path:polygon(0 0,100% 0,50% 100%);flex:none}
+nav button:hover{color:#fff;background:var(--panel2)}
+nav button.on{color:#fff;background:linear-gradient(90deg,rgba(229,50,13,.32),rgba(255,106,0,.1));box-shadow:inset 0 0 0 1px rgba(255,140,80,.35)}
+.side-foot{margin-top:auto;font-size:.82rem;color:var(--mut);line-height:1.8;border-top:1px solid var(--line);padding-top:14px}
+.side-foot b{color:#fff}
+main{padding:26px clamp(16px,3vw,40px) 60px;max-width:1320px;width:100%;margin-inline:auto}
+.top{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.top h1{margin:0;font-size:clamp(1.7rem,3.4vw,2.5rem);font-weight:900;line-height:1.2}
+.top h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.top p{margin:4px 0 0;color:var(--mut)}
+.live{margin-inline-start:auto;display:flex;align-items:center;gap:9px;padding:9px 16px;border:1px solid var(--line);border-radius:999px;background:var(--panel);font-weight:700;font-size:.9rem}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 rgba(61,220,151,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.view{display:none;animation:up .45s ease both}.view.on{display:block}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.grid{display:grid;gap:16px;margin-top:22px}
+.kpis{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:20px;backdrop-filter:blur(14px);box-shadow:0 20px 44px rgba(0,0,0,.34);transition:transform .25s,border-color .25s}
+.card:hover{transform:translateY(-3px);border-color:rgba(255,150,90,.4)}
+.kpi small{color:var(--mut);font-weight:700}.kpi .num{font-family:var(--lat);font-size:2.35rem;font-weight:900;line-height:1.15;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.kpi .sub{color:var(--mut);font-size:.88rem}
+.cols{grid-template-columns:1.55fr 1fr}.cols2{grid-template-columns:1fr 1fr}
+.card h2{margin:0 0 4px;font-size:1.22rem;font-weight:900}.card .hint{color:var(--mut);font-size:.9rem;margin:0 0 14px}
+canvas{width:100%;height:auto;display:block}
+input[type=range]{width:100%;accent-color:var(--org);height:34px;cursor:pointer}
+.sim-out{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:8px}
+.sim-out div{background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:16px;padding:14px;text-align:center}
+.sim-out small{color:var(--mut);font-weight:700}.sim-out b{display:block;font-family:var(--lat);font-size:1.5rem}
+.legend{display:grid;gap:9px;margin-top:12px;font-size:.94rem}
+.legend span{display:flex;align-items:center;gap:9px}.legend i{width:13px;height:13px;border-radius:4px;flex:none}.legend b{margin-inline-start:auto;font-family:var(--lat)}
+table{width:100%;border-collapse:collapse;font-size:.96rem}th,td{padding:12px 10px;text-align:right;border-bottom:1px solid var(--line)}th{color:var(--mut);font-size:.85rem}
+tr:last-child td{border-bottom:0}.pname{font-family:var(--lat);font-weight:800;font-size:1.05rem}
+.tag{display:inline-block;padding:3px 11px;border-radius:999px;font-size:.8rem;font-weight:800}.tag.ok{background:rgba(61,220,151,.15);color:var(--ok)}.tag.warn{background:rgba(255,194,77,.15);color:var(--warn)}
+.team{grid-template-columns:repeat(3,1fr)}
+.member{display:flex;gap:14px;align-items:flex-start}
+.avatar{width:52px;height:52px;flex:none;border-radius:16px;display:grid;place-items:center;font-weight:900;font-size:1.25rem;color:#fff;background:var(--grad);box-shadow:0 12px 26px rgba(229,50,13,.38)}
+.member h3{margin:0;font-size:1.08rem}.member .role{color:#ffab7a;font-weight:800;font-size:.87rem}.member p{margin:5px 0 0;color:var(--mut);font-size:.9rem;line-height:1.7}
+.check{display:grid;gap:10px}
+.check label{display:flex;gap:12px;align-items:flex-start;background:rgba(0,0,0,.24);border:1px solid var(--line);border-radius:15px;padding:13px 15px;cursor:pointer;transition:.2s}
+.check label:hover{border-color:rgba(255,150,90,.45)}
+.check input{width:20px;height:20px;accent-color:var(--org);margin-top:3px;flex:none;cursor:pointer}
+.check .t{font-weight:800}.check .d{color:var(--mut);font-size:.88rem}
+.check label.done .t{text-decoration:line-through;color:var(--mut)}
+.bar{height:13px;border-radius:999px;background:rgba(255,255,255,.09);overflow:hidden;margin:12px 0 6px}
+.bar i{display:block;height:100%;width:0;background:var(--grad);border-radius:999px;transition:width .6s ease}
+.hero-strip{margin-top:22px;border-radius:24px;overflow:hidden;position:relative;border:1px solid var(--line);min-height:210px;display:flex;align-items:flex-end}
+.hero-strip img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%}
+.hero-strip .ov{position:relative;width:100%;padding:22px;background:linear-gradient(0deg,rgba(10,3,2,.88),transparent)}
+.hero-strip h2{margin:0;font-size:1.55rem;font-weight:900}.hero-strip p{margin:4px 0 0;color:#f3d5c4}
+.note{color:var(--mut);font-size:.87rem;margin-top:16px;line-height:1.9}
+@media(max-width:1020px){.kpis{grid-template-columns:repeat(2,1fr)}.cols,.cols2{grid-template-columns:1fr}.team{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.app{grid-template-columns:1fr}aside{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center}nav{display:flex;overflow-x:auto;width:100%;padding-bottom:4px}nav button{width:auto;white-space:nowrap}.side-foot{display:none}.logo{width:128px}.team{grid-template-columns:1fr}.sim-out b{font-size:1.12rem}}
+@media(max-width:460px){.kpis{grid-template-columns:1fr 1fr}.kpi .num{font-size:1.8rem}table{font-size:.87rem}th,td{padding:10px 6px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside>
+  <img class="logo" src="assets/logo-red-transparent.png" alt="Anbaris">
+  <span class="patch">PATCH 2027 · WINTER</span>
+  <nav id="nav">
+    <button class="on" data-v="overview"><i></i>نظرة عامة</button>
+    <button data-v="money"><i></i>الفلوس والتكلفة</button>
+    <button data-v="perfumes"><i></i>العطور الخمسة</button>
+    <button data-v="team"><i></i>الفريق السبعة</button>
+    <button data-v="launch"><i></i>خطة الإطلاق</button>
+  </nav>
+  <div class="side-foot">المنتج: <b>باكدج 5 تيسترات × 3 مل</b><br>السعر: <b>100 جنيه</b> · أول دفعة: <b>5 أو 10 أكياس</b><br>الموقع شغال على GitHub Pages</div>
+</aside>
+<main>
+  <div class="top">
+    <div><h1>لوحة تحكم <em>البراند</em></h1><p>كل أرقام الإطلاق في مكان واحد — تكلفة، عطور، فريق، وخطوات جاية.</p></div>
+    <div class="live"><span class="dot"></span>باتش شتوي 2027</div>
+  </div>
+  <section class="view on" id="v-overview">
+    <div class="hero-strip"><img src="winter-bg-clear.jpg" alt="إزايز Anbaris الخمسة في التلج"><div class="ov"><h2>باكدج فيه 5 تيسترات جاهزين للتجربة وصالحين للشراء العمياني</h2><p>Alba · Luna · Nero · Via · Oro — كل واحدة 3 مل، والسعر 100 جنيه.</p></div></div>
+    <div class="grid kpis">
+      <div class="card kpi"><small>سعر الباكدج</small><div class="num" data-count="100">0</div><div class="sub">جنيه — 5 × 3 مل</div></div>
+      <div class="card kpi"><small>تكلفة الباكدج</small><div class="num" data-count="52.7" data-dec="1">0</div><div class="sub">جنيه تقريبًا، قبل الشحن والإعلان</div></div>
+      <div class="card kpi"><small>المكسب في الكيس</small><div class="num" data-count="47.3" data-dec="1">0</div><div class="sub">جنيه قبل الشحن والإعلان</div></div>
+      <div class="card kpi"><small>أول دفعة</small><div class="num">5–10</div><div class="sub">أكياس للتجربة والإطلاق</div></div>
+    </div>
+    <div class="grid cols">
+      <div class="card"><h2>محاكاة أول دفعة</h2><p class="hint">حرّك العدد وشوف التكلفة والإيراد والمكسب على طول. دي حسابات على أرقامنا الحالية، مش مبيعات حقيقية لسه.</p>
+        <label style="font-weight:800">عدد الأكياس: <span class="lat" id="bagsN">10</span></label>
+        <input type="range" id="bags" min="5" max="200" step="5" value="10" aria-label="عدد الأكياس">
+        <div class="sim-out">
+          <div><small>التكلفة</small><b id="simCost">527</b><small>جنيه</small></div>
+          <div><small>الإيراد</small><b id="simRev">1000</b><small>جنيه</small></div>
+          <div><small>المكسب</small><b id="simProfit">473</b><small>جنيه</small></div>
+        </div>
+      </div>
+      <div class="card"><h2>جاهزية الإطلاق</h2><p class="hint">من قائمة خطوات الإطلاق.</p>
+        <div class="bar"><i id="readyBar"></i></div><b class="lat" id="readyTxt">0%</b>
+        <div class="legend">
+          <span><i style="background:var(--ok)"></i>الموقع منشور وشغال</span>
+          <span><i style="background:var(--ok)"></i>إنستجرام وفيسبوك جاهزين</span>
+          <span><i style="background:var(--warn)"></i>مستنيين رد المطابع على علبة التيستر</span>
+          <span><i style="background:var(--warn)"></i>اسم تيك توك لسه هيتظبط</span>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="view" id="v-money">
+    <div class="grid cols2">
+      <div class="card"><h2>تكلفة الباكدج الواحد</h2><p class="hint">52.7 جنيه متقسمة كده:</p>
+        <canvas id="donut" width="520" height="360"></canvas>
+        <div class="legend" id="donutLegend"></div>
+      </div>
+      <div class="card"><h2>أرقام ثابتة</h2><p class="hint">من حساباتنا المعتمدة.</p>
+        <table>
+          <tr><th>البند</th><th>الرقم</th></tr>
+          <tr><td>جرام الزيت</td><td class="lat"><b>5</b> جنيه</td></tr>
+          <tr><td>لتر الكحول</td><td class="lat"><b>130</b> جنيه</td></tr>
+          <tr><td>الإزازة الصغيرة</td><td class="lat"><b>5.17</b> جنيه</td></tr>
+          <tr><td>الكيس الشفاف</td><td class="lat"><b>1.5</b> جنيه</td></tr>
+          <tr><td>الليبل السادة</td><td class="lat"><b>0.30</b> جنيه</td></tr>
+          <tr><td>سعر البيع</td><td class="lat"><b>100</b> جنيه</td></tr>
+        </table>
+        <p class="note">لسه برّه الحساب: الشحن والإعلان وأي تغليف إضافي. علبة التيستر لو اتنفذت هتغيّر التكلفة، وسعرها مستني رد مطبعتي وجولدن ميديا على أقل كمية.</p>
+      </div>
+    </div>
+    <div class="card" style="margin-top:16px"><h2>سيناريوهات الدفعة</h2><p class="hint">مكسب قبل الشحن والإعلان، بسعر بيع 100 وتكلفة 52.7 للكيس.</p><canvas id="bars" width="1100" height="340"></canvas></div>
+  </section>
+  <section class="view" id="v-perfumes">
+    <div class="card" style="margin-top:22px"><h2>العطور الخمسة ومصادر زيوتها</h2><p class="hint">كلها من الجامع الأحمر، وكل واحدة تيستر 3 مل داخل الباكدج.</p>
+      <table>
+        <tr><th>العطر</th><th>الزيت</th><th>الشركة</th><th>الحالة</th></tr>
+        <tr><td class="pname">Alba</td><td>بيانكو لاتيه</td><td>سيلتا</td><td><span class="tag ok">في الباكدج</span></td></tr>
+        <tr><td class="pname">Luna</td><td>أريبيان تونكا</td><td>سيلتا</td><td><span class="tag ok">في الباكدج</span></td></tr>
+        <tr><td class="pname">Nero</td><td>فيندي</td><td>أروماتيك</td><td><span class="tag ok">في الباكدج</span></td></tr>
+        <tr><td class="pname">Via</td><td>فوياج</td><td>لابورن</td><td><span class="tag ok">في الباكدج</span></td></tr>
+        <tr><td class="pname">Oro</td><td>خمرة قهوة</td><td>لابورن</td><td><span class="tag ok">في الباكدج</span></td></tr>
+        <tr><td class="pname">—</td><td>سترونجر ويز يو</td><td>لابورن</td><td><span class="tag warn">بديل للمقارنة</span></td></tr>
+        <tr><td class="pname">—</td><td>وصال (حريمي)</td><td>بارف</td><td><span class="tag warn">للمستقبل</span></td></tr>
+      </table>
+      <p class="note">بحث جروب الجامع الأحمر مسجل في ملف موردين الزيوت: 71 عطر بأحسن شركة لكل عطر من تجارب الناس، وكلام حسام أبو حنين مرجع أول.</p>
+    </div>
+  </section>
+  <section class="view" id="v-team">
+    <div class="grid team" id="teamGrid"></div>
+    <p class="note">الفريق الأساسي 7 بس، وباقي الأدوار متجمدة لحد ما الشغل يحتاجها. طول ما مفيش تاسك، الفريق بيتعلم من مراجع حقيقية وبيتسجل تعلمه.</p>
+  </section>
+  <section class="view" id="v-launch">
+    <div class="grid cols2">
+      <div class="card"><h2>خطوات الإطلاق</h2><p class="hint">علّم على اللي خلص، والتقدم بيتحفظ على جهازك.</p>
+        <div class="bar"><i id="launchBar"></i></div><b class="lat" id="launchTxt">0%</b>
+        <div class="check" id="checklist" style="margin-top:14px"></div>
+      </div>
+      <div class="card"><h2>حسابات البراند</h2><p class="hint">الحالة الحالية بصراحة.</p>
+        <table>
+          <tr><th>الحساب</th><th>الحالة</th></tr>
+          <tr><td>الموقع على GitHub</td><td><span class="tag ok">منشور</span></td></tr>
+          <tr><td>إنستجرام @anbaris_eg</td><td><span class="tag ok">جاهز</span></td></tr>
+          <tr><td>صفحة فيسبوك Anbaris Eg</td><td><span class="tag ok">جاهزة</span></td></tr>
+          <tr><td>إيميل الشركة Outlook</td><td><span class="tag ok">شغال</span></td></tr>
+          <tr><td>تيك توك</td><td><span class="tag warn">الاسم لسه هيتغير</span></td></tr>
+          <tr><td>قاعدة بيانات Supabase</td><td><span class="tag warn">لسه ما اتعملتش</span></td></tr>
+        </table>
+        <p class="note">مفيش نشر ولا صرف ولا شراء من غير موافقة يوسف. أول إصدار لسه ما اتنشرش على أي حساب.</p>
+      </div>
+    </div>
+  </section>
+</main>
+</div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+$$('#nav button').forEach(b=>b.onclick=()=>{$$('#nav button').forEach(x=>x.classList.toggle('on',x===b));$$('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+b.dataset.v));window.scrollTo({top:0,behavior:'smooth'})});
+$$('[data-count]').forEach(el=>{const end=+el.dataset.count,dec=+(el.dataset.dec||0);let t0=null;const step=t=>{if(!t0)t0=t;const p=Math.min(1,(t-t0)/1100);el.textContent=(end*(1-Math.pow(1-p,3))).toFixed(dec);if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)});
+const COST=52.7,PRICE=100;
+function sim(){const n=+$('#bags').value;$('#bagsN').textContent=n;$('#simCost').textContent=Math.round(n*COST).toLocaleString('en');$('#simRev').textContent=(n*PRICE).toLocaleString('en');$('#simProfit').textContent=Math.round(n*(PRICE-COST)).toLocaleString('en')}
+$('#bags').addEventListener('input',sim);sim();
+const parts=[['زيت',22.5,'#ffb300'],['إزازات',25.8,'#ff6a00'],['كحول',1.37,'#e5320d'],['ليبل',1.5,'#c21847'],['كيس شفاف',1.5,'#8f1030']];
+(function(){const c=$('#donut'),x=c.getContext('2d'),cx=260,cy=180,R=140,r=86,tot=parts.reduce((a,p)=>a+p[1],0);let a=-Math.PI/2;
+parts.forEach(p=>{const s=p[1]/tot*Math.PI*2;x.beginPath();x.arc(cx,cy,R,a,a+s);x.arc(cx,cy,r,a+s,a,true);x.closePath();x.fillStyle=p[2];x.fill();a+=s});
+x.fillStyle='#fff3e8';x.font='900 44px "League Spartan"';x.textAlign='center';x.fillText('52.7',cx,cy+4);x.font='700 19px "Avenir Next Arabic"';x.fillStyle='#d8b3a0';x.fillText('جنيه للباكدج',cx,cy+36);
+$('#donutLegend').innerHTML=parts.map(p=>'<span><i style="background:'+p[2]+'"></i>'+p[0]+'<b>'+p[1]+'</b></span>').join('')})();
+(function(){const c=$('#bars'),x=c.getContext('2d'),W=c.width,H=c.height,sc=[5,10,25,50,100,200],max=200*(PRICE-COST);
+x.strokeStyle='rgba(255,170,120,.25)';x.beginPath();x.moveTo(60,H-46);x.lineTo(W-20,H-46);x.stroke();
+sc.forEach((n,i)=>{const v=n*(PRICE-COST),h=v/max*(H-110),bw=104,bx=90+i*((W-160)/sc.length),by=H-46-h;
+const g=x.createLinearGradient(0,by,0,H-46);g.addColorStop(0,'#ffb300');g.addColorStop(.55,'#ff6a00');g.addColorStop(1,'#e5320d');
+x.fillStyle=g;x.beginPath();if(x.roundRect)x.roundRect(bx,by,bw,h,12);else x.rect(bx,by,bw,h);x.fill();
+x.fillStyle='#fff3e8';x.font='800 21px "League Spartan"';x.textAlign='center';x.fillText(Math.round(v).toLocaleString('en'),bx+bw/2,by-12);
+x.fillStyle='#d8b3a0';x.font='700 19px "Avenir Next Arabic"';x.fillText(n+' كيس',bx+bw/2,H-14)})})();
+const team=[['سليم','إدارة','توزيع الشغل ومراجعة النتيجة والقرارات.'],['محمود','عطور','الخلطات والنسب والثبات والفوحان.'],['كريم','تصميم ومحتوى','الهوية والليبل والبوستات والفيديو.'],['رنا','تسويق ومبيعات','الإطلاق واختبار الإعلان ورسائل البيع.'],['عمر','تشغيل وجودة ومخزون','أول دفعة والفحص والجرد والشحن.'],['فاطمة','مالية ومشتريات','التكلفة والتسعير والموردين.'],['منى','خدمة عملاء','الردود والشكاوى وسياسات الشحن والاسترجاع.']];
+$('#teamGrid').innerHTML=team.map(m=>'<div class="card member"><div class="avatar">'+m[0][0]+'</div><div><h3>'+m[0]+'</h3><div class="role">'+m[1]+'</div><p>'+m[2]+'</p></div></div>').join('');
+const steps=[['الهوية واللوجو الأحمر الناري اتقفلوا','باترن مثلثات مقلوبة وخطوطنا الجديدة.',1],['الموقع اتبنى واتنشر على GitHub','شغال وبيتعدل من هنا.',1],['حسابات إنستجرام وفيسبوك جاهزة','من غير نشر لسه.',1],['رد المطابع على علبة التيستر','مطبعتي وجولدن ميديا: أقل كمية وسعر الكارت.',0],['قرار التغليف النهائي','كيس شفاف مبدئيًا ولا علبة تيستر.',0],['تجهيز أول دفعة 5 أو 10 أكياس','زيوت وإزازات وليبل وكحول.',0],['سياسات الشحن والاسترجاع','تتأكد قبل أول بيع.',0],['اسم تيك توك anbaris.eg0','يتحاول تاني لما التغيير يتاح.',0],['فحص العلامة التجارية الرسمي','قبل الطباعة والإطلاق الكبير.',0]];
+let saved={};try{saved=JSON.parse(localStorage.getItem('anbaris-launch')||'{}')}catch(e){}
+function renderCheck(){$('#checklist').innerHTML=steps.map((s,i)=>{const done=i in saved?saved[i]:!!s[2];return '<label class="'+(done?'done':'')+'"><input type="checkbox" data-i="'+i+'" '+(done?'checked':'')+'><span><span class="t">'+s[0]+'</span><br><span class="d">'+s[1]+'</span></span></label>'}).join('');
+$$('#checklist input').forEach(cb=>cb.onchange=()=>{saved[cb.dataset.i]=cb.checked;try{localStorage.setItem('anbaris-launch',JSON.stringify(saved))}catch(e){}renderCheck()});
+const done=steps.filter((s,i)=>i in saved?saved[i]:!!s[2]).length,pct=Math.round(done/steps.length*100);
+$('#launchBar').style.width=pct+'%';$('#launchTxt').textContent=pct+'%';$('#readyBar').style.width=pct+'%';$('#readyTxt').textContent=pct+'% — '+done+' من '+steps.length+' خطوات'}
+renderCheck();
+</script>
+</body>
+</html>
