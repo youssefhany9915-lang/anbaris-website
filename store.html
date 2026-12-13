@@ -121,6 +121,7 @@ footer p{color:#dbe4e8;margin:0 0 12px}
     <a class="logo" href="index.html" aria-label="الرئيسية"></a>
     <nav class="nav" aria-label="التنقل">
       <a href="index.html">الرئيسية</a>
+      <a href="track.html">تتبع الطلب</a>
       <a class="primary" href="#checkout">اطلب دلوقتي</a>
     </nav>
   </div>
@@ -283,6 +284,7 @@ footer p{color:#dbe4e8;margin:0 0 12px}
     <p>باكدج فيه 5 تيسترات جاهزين للتجربة وصالحين للشراء العمياني.</p>
     <div class="footer-links">
       <a href="index.html">الرئيسية</a>
+      <a href="track.html">تتبع الطلب</a>
       <a href="#checkout">إتمام الطلب</a>
     </div>
   </div>
@@ -411,7 +413,8 @@ footer p{color:#dbe4e8;margin:0 0 12px}
     var box=document.getElementById("orderSuccess");
     box.innerHTML='<h3>طلبك اتسجل على الموقع</h3><div>رقم الطلب:</div><span class="order-code">'+esc(code)+'</span>'
       +'<p><b>'+esc(name)+'</b> · '+esc(phone)+'<br />'+esc(pack.label)+' · '+esc(purpose)+' · '+esc(experience)+'<br />الإجمالي قبل الشحن: <b>'+money(pack.price)+'</b> · '+esc(payment)+'</p>'
-      +'<p>هنأكد معاك الشحن وموعد التوصيل قبل تنفيذ الطلب. احتفظ برقم الطلب للمتابعة.</p>';
+      +'<p>هنأكد معاك الشحن وموعد التوصيل قبل تنفيذ الطلب. احتفظ برقم الطلب للمتابعة.</p>'
+      +'<a class="btn btn-fire" href="track.html?code='+encodeURIComponent(code)+'">تتبع حالة الطلب</a>';
     box.classList.add("show");
     submitBtn.disabled=false; submitBtn.textContent=submitText; submitBtn.style.opacity="1";
     e.target.reset();
