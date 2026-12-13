@@ -415,6 +415,16 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
 .winter-stage.has-sel .bottle-hotspot:not(.sel) .hotspot-blur{opacity:1!important;background:rgba(247,245,241,.10)!important;backdrop-filter:blur(3px) saturate(.92)!important;-webkit-backdrop-filter:blur(3px) saturate(.92)!important}
 @media (max-width:640px){.winter-hero{padding-top:14px!important}.winter-stage{width:calc(100vw - 12px)!important}}
 </style>
+
+<style>
+/* Store links + icon under every bottle */
+nav.main a.store-link{display:inline-flex!important;background:#9c3520;color:#fff!important;border-radius:999px;padding-inline:18px}
+nav.main a.store-link:hover{background:#7e2a18;color:#fff!important}
+.bottle-store-link{position:absolute;bottom:1.5%;z-index:12;width:44px;height:44px;transform:translateX(-50%);display:grid;place-items:center;border-radius:50%;background:#9c3520;color:#fff;border:2px solid rgba(255,255,255,.92);box-shadow:0 10px 24px rgba(34,48,58,.28);text-decoration:none;transition:transform .2s ease,background .2s ease}
+.bottle-store-link:hover,.bottle-store-link:focus-visible{background:#7e2a18;transform:translateX(-50%) translateY(-3px);outline:3px solid rgba(185,138,68,.45);outline-offset:2px}
+.bottle-store-link svg{width:21px;height:21px}
+@media(max-width:640px){.bottle-store-link{width:36px;height:36px;bottom:0}.bottle-store-link svg{width:18px;height:18px}nav.main a.store-link{padding-inline:14px}}
+</style>
 </head>
 <body>
 <main>
@@ -422,6 +432,7 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
     <div class="winter-stage">
       <div class="winter-img" role="img" aria-label="خمس إزازات تيستر بغطا أسود وليبل أبيض: Alba وLuna وNero وVia وOro"></div>
       <button type="button" class="bottle-hotspot" style="left:2%" data-name="Alba" data-notes="حليب دافي،كراميل،فانيليا،مسك أبيض" data-mood="فجر نضيف ومشرق" data-desc="بداية اليوم الصح: إحساس نضافة وانتعاش يفتح النفس ويصحّي الحواس." aria-label="تفاصيل عطر Alba"><span class="hotspot-blur" aria-hidden="true"></span></button><button type="button" class="bottle-hotspot" style="left:22%" data-name="Luna" data-notes="زعفران،ورد،تونكا،عنبر" data-mood="ليل هادي وغامض" data-desc="هدوء الليل في إزازة: ناعم، قريب من الجلد، وبيسيب أثر من غير ما يزعّق." aria-label="تفاصيل عطر Luna"><span class="hotspot-blur" aria-hidden="true"></span></button><button type="button" class="bottle-hotspot" style="left:42%" data-name="Nero" data-notes="توابل داكنة،جلد،أخشاب،عنبر" data-mood="أسود جريء وحاسم" data-desc="الأقوى حضورًا في الخمسة: تقيل وواثق، ومصمم للي بيدخل المكان ويتعرف." aria-label="تفاصيل عطر Nero"><span class="hotspot-blur" aria-hidden="true"></span></button><button type="button" class="bottle-hotspot" style="left:62%" data-name="Via" data-notes="حمضيات،نفحات بحرية،أخشاب فاتحة،مسك" data-mood="طريق مفتوح وحركة" data-desc="عطر المشاوير والخروجات: خفيف على الروح ونشيط، صاحبك طول اليوم." aria-label="تفاصيل عطر Via"><span class="hotspot-blur" aria-hidden="true"></span></button><button type="button" class="bottle-hotspot" style="left:82%" data-name="Oro" data-notes="قهوة،قرفة،هيل،فانيليا وتونكا" data-mood="دهب دافي وفخم" data-desc="دفا الدهب ولمعته: إحساس غني ومناسبات، وختام شيك لأي يوم مهم." aria-label="تفاصيل عطر Oro"><span class="hotspot-blur" aria-hidden="true"></span></button>
+      <a class="bottle-store-link" style="left:12%" href="store.html?add=single" aria-label="اطلب باكدج Alba من المتجر"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h15l-1.5 9h-12z"/><path d="M6 8 5 3H2"/><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/></svg></a><a class="bottle-store-link" style="left:32%" href="store.html?add=single" aria-label="اطلب باكدج Luna من المتجر"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h15l-1.5 9h-12z"/><path d="M6 8 5 3H2"/><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/></svg></a><a class="bottle-store-link" style="left:52%" href="store.html?add=single" aria-label="اطلب باكدج Nero من المتجر"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h15l-1.5 9h-12z"/><path d="M6 8 5 3H2"/><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/></svg></a><a class="bottle-store-link" style="left:72%" href="store.html?add=single" aria-label="اطلب باكدج Via من المتجر"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h15l-1.5 9h-12z"/><path d="M6 8 5 3H2"/><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/></svg></a><a class="bottle-store-link" style="left:92%" href="store.html?add=single" aria-label="اطلب باكدج Oro من المتجر"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h15l-1.5 9h-12z"/><path d="M6 8 5 3H2"/><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/></svg></a>
     </div>
     <div class="perfume-detail" id="perfumeDetail" role="dialog" aria-modal="false" aria-hidden="true" aria-labelledby="detailName">
       <button type="button" class="detail-close" id="detailClose" aria-label="قفل التفاصيل">✕</button>
@@ -444,7 +455,7 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
       <a href="#perfumes">العطور</a>
       <a href="#bundle">Bundle &amp; Save</a>
       <a href="#pack">الباكدج</a>
-      <a href="store.html">المتجر</a>
+      <a class="keep store-link" href="store.html">المتجر</a>
     </nav>
   </div>
 </header>
@@ -612,7 +623,7 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
   <a href="#perfumes">العطور</a>
   <a href="#bundle">Bundle &amp; Save</a>
   <a href="#pack">الباكدج</a>
-  <a class="dock-cta" href="store.html">احجز</a>
+  <a class="dock-cta" href="store.html">المتجر</a>
 </nav>
 
 <script>
