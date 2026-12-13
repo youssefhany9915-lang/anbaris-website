@@ -18,7 +18,7 @@
 :root{--font-ar:"Avenir Next Arabic","League Spartan",sans-serif;--font-display:"Banana","League Spartan","Avenir Next Arabic",sans-serif;--font-lat:"League Spartan","Avenir Next Arabic",sans-serif}
 body,button,input,select,textarea{font-family:var(--font-ar)}
 h1,h2,h3,h4{font-family:var(--font-ar);font-weight:800}
-.lat,.brand .word,.side-head .word,.story .sig,.foot-marquee span,.hero-ghost{font-family:var(--font-display)}
+.lat,.brand .word,.story .sig,.hero-ghost{font-family:var(--font-display)}
 </style>
 <style>
 button,[role="button"],select,summary,a.btn,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
@@ -37,8 +37,6 @@ img{max-width:100%;display:block}a{color:inherit}
 @keyframes marqueeR{to{transform:translateX(-50%)}}
 header.site{position:sticky;top:0;z-index:60;background:var(--glass);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .header-in{display:flex;align-items:center;gap:14px;padding-block:10px}
-.icon-btn{width:44px;height:44px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);display:grid;place-items:center;cursor:pointer;flex:none}
-.icon-btn:hover{border-color:var(--fire)}
 .brand{display:flex;align-items:baseline;gap:10px;text-decoration:none}
 .brand .word{font-family:var(--font-display);font-size:1.9rem;font-weight:900;font-style:italic;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1}
 .brand small{color:var(--ink2);font-weight:600;font-size:.8rem}
@@ -55,22 +53,6 @@ nav.main a:hover{background:var(--bg2);color:var(--fire)}
 .btn-ghost:hover{border-color:var(--fire);color:var(--fire);transform:translateY(-2px)}
 .btn-light{background:#fff4e8;color:#8f1d02}
 .btn-light:hover{transform:translateY(-3px)}
-.scrim{position:fixed;inset:0;background:rgba(10,2,1,.55);opacity:0;pointer-events:none;transition:opacity .3s;z-index:80}
-.scrim.on{opacity:1;pointer-events:auto}
-aside.sidebar{position:fixed;top:0;bottom:0;inset-inline-start:0;width:min(300px,86vw);z-index:90;background:linear-gradient(180deg,#2b0705 0%,#4a0d06 55%,#711505 130%);color:#ffeedd;display:none;flex-direction:column;padding:20px 16px 18px;box-shadow:0 0 60px rgba(0,0,0,.45)}
-aside.sidebar.on{display:flex;animation:sideIn .38s cubic-bezier(.22,.9,.3,1)}
-@keyframes sideIn{from{transform:translateX(60px);opacity:.4}to{transform:none;opacity:1}}
-.side-head{display:flex;align-items:center;justify-content:space-between}
-.side-head .word{font-family:var(--font-display);font-style:italic;font-weight:900;font-size:1.7rem;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.side-close{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);color:#fff;width:40px;height:40px;border-radius:11px;cursor:pointer}
-.side-label{font-size:.75rem;letter-spacing:.1em;color:#ffb98c;margin:22px 6px 8px;font-weight:700}
-.side-nav{display:flex;flex-direction:column;gap:4px}
-.side-nav a{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:12px;text-decoration:none;font-weight:600;font-size:.97rem;color:#ffeedd;min-height:44px}
-.side-nav a:hover,.side-nav a.act{background:rgba(255,255,255,.12)}
-.side-foot{margin-top:auto;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:14px;display:flex;gap:12px;align-items:center}
-.side-foot .ava{width:46px;height:46px;border-radius:50%;background:var(--grad);display:grid;place-items:center;font-family:var(--font-lat);font-weight:900;color:#fff;font-size:1.15rem;flex:none}
-.side-foot b{display:block;font-size:.95rem;line-height:1.4}
-.side-foot span{font-size:.78rem;color:#ffcdb0}
 .hero-in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;padding:0 20px 44px}
 .chip{background:rgba(20,4,2,.55);border:1px solid rgba(255,190,140,.4);color:#ffe9d6;padding:7px 14px;border-radius:999px;font-size:.86rem;font-weight:600}
 .chip b{color:var(--gold)}
@@ -125,74 +107,11 @@ section{padding:72px 0}
 .story h2{font-size:clamp(1.6rem,4.4vw,2.3rem);margin:0 0 12px}
 .story p{color:var(--ink2)}
 .story .sig{font-family:var(--font-display);font-style:italic;font-size:1.6rem;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:900}
-.dash-sec{background:linear-gradient(180deg,#1a0503,#2b0a05 60%,#1a0503);color:#fdf1e7}
-.dash-sec .sec-head p{color:#d9b8a6}
-.dash{background:rgba(255,244,235,.06);border:1px solid rgba(255,170,110,.28);border-radius:26px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.45)}
-.dash-top{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid rgba(255,170,110,.2);flex-wrap:wrap}
-.dash-top .mark{width:34px;height:34px;border-radius:10px;background:var(--grad);display:grid;place-items:center;font-family:var(--font-lat);font-weight:900;color:#fff}
-.dash-tabs{display:flex;gap:6px;flex-wrap:wrap}
-.dash-tabs button{background:transparent;border:1px solid transparent;color:#ffd9bd;font-family:inherit;font-weight:600;font-size:.9rem;padding:9px 15px;border-radius:999px;cursor:pointer;min-height:40px}
-.dash-tabs button.act{background:rgba(255,255,255,.13);border-color:rgba(255,190,140,.35);color:#fff}
-.dash-body{display:grid;grid-template-columns:210px 1fr;min-height:430px}
-@media (max-width:760px){.dash-body{grid-template-columns:1fr}.dash-side{display:none}}
-.dash-side{border-inline-end:1px solid rgba(255,170,110,.2);padding:18px 12px;display:flex;flex-direction:column;gap:4px}
-.dash-side a{display:flex;gap:10px;align-items:center;color:#ffd9bd;text-decoration:none;font-weight:600;font-size:.92rem;padding:10px 12px;border-radius:11px;min-height:42px;cursor:pointer}
-.dash-side a.act,.dash-side a:hover{background:rgba(255,255,255,.1);color:#fff}
-.dash-main{padding:20px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-@media (max-width:900px){.stats{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:460px){.stats{grid-template-columns:1fr}}
-.stat{background:rgba(255,255,255,.07);border:1px solid rgba(255,190,140,.25);border-radius:18px;padding:18px;transition:transform .25s ease,background .25s}
-.stat:hover{transform:translateY(-5px);background:rgba(255,255,255,.11)}
-.stat .row{display:flex;justify-content:space-between;align-items:flex-start}
-.stat p{margin:0;color:#ffcdb0;font-size:.86rem;font-weight:600}
-.stat h3{margin:4px 0 2px;font-family:var(--font-lat);font-size:1.9rem;font-weight:800;color:#fff;line-height:1.1}
-.stat .chg{color:#7be495;font-size:.84rem;font-weight:700}
-.stat .ic{width:40px;height:40px;border-radius:12px;background:var(--grad);display:grid;place-items:center;color:#fff;flex:none}
-.dash-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:14px;margin-top:14px}
-@media (max-width:900px){.dash-grid{grid-template-columns:1fr}}
-.panel{background:rgba(255,255,255,.06);border:1px solid rgba(255,190,140,.22);border-radius:18px;padding:18px}
-.panel h4{margin:0 0 12px;font-size:1.02rem;color:#fff}
-.panel h4 span{color:#ffcdb0;font-size:.82rem;font-weight:500}
-.team-row{display:flex;align-items:center;gap:11px;padding:9px 0;border-bottom:1px dashed rgba(255,190,140,.18)}
-.team-row:last-child{border-bottom:0}
-.team-row .ava{width:38px;height:38px;border-radius:50%;background:var(--grad);display:grid;place-items:center;font-weight:800;color:#fff;flex:none;font-size:.95rem}
-.team-row b{font-size:.94rem;color:#fff;display:block;line-height:1.35}
-.team-row span{font-size:.8rem;color:#ffcdb0}
-.team-row .st{margin-inline-start:auto;font-size:.76rem;font-weight:700;padding:4px 10px;border-radius:999px;background:rgba(123,228,149,.16);color:#7be495;white-space:nowrap}
-.team-row .st.learn{background:rgba(255,179,0,.16);color:var(--gold)}
-.task-row{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px dashed rgba(255,190,140,.18);font-size:.92rem}
-.task-row:last-child{border-bottom:0}
-.dot{width:10px;height:10px;border-radius:50%;margin-top:8px;flex:none}
-.pane{display:none}.pane.act{display:block;animation:fadeUp .35s ease}
 @keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-footer{position:relative;background:#170504;color:#ffe9d6;overflow:hidden}
-.wave-wrap{line-height:0;overflow:hidden}
-.wave-wrap svg{width:200%;height:70px;display:block;animation:waveSlideR 11s linear infinite}
-@keyframes waveSlideR{to{transform:translateX(50%)}}
-.foot-marquee{overflow:hidden;border-block:1px solid rgba(255,150,80,.22);padding:14px 0}
-.foot-marquee .track{display:flex;width:max-content;animation:marqueeR 24s linear infinite}
-.foot-marquee span{font-family:var(--font-display);font-style:italic;font-weight:900;font-size:1.5rem;padding-inline:28px;white-space:nowrap;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.foot-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:28px;padding:44px 0 10px}
-@media (max-width:760px){.foot-grid{grid-template-columns:1fr}}
-footer h5{margin:0 0 12px;font-size:1rem;color:#fff}
-footer a{color:#ffcdb0;text-decoration:none;display:inline-flex;align-items:center;min-height:36px}
-footer a:hover{color:var(--gold)}
-footer ul{list-style:none;margin:0;padding:0}
-footer p{color:#d9a98c;font-size:.92rem}
-.foot-bottom{border-top:1px solid rgba(255,150,80,.18);padding:16px 0 16px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.85rem;color:#c99a7d}
 .float-order{position:fixed;bottom:18px;inset-inline-end:18px;z-index:70}
 .reveal{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001s !important;animation-iteration-count:1 !important;transition-duration:.001s !important}html{scroll-behavior:auto}.reveal{opacity:1;transform:none}}
 
-/* Solar Fog: ضباب شمسي ناري متحرك */
-.solar-fog{position:absolute;inset:-20%;pointer-events:none;overflow:hidden}
-.solar-fog i{position:absolute;border-radius:50%;filter:blur(60px);mix-blend-mode:screen;will-change:transform,opacity}
-.solar-fog i:nth-child(1){width:55vw;height:55vw;min-width:340px;min-height:340px;inset-inline-start:-8%;top:-18%;background:radial-gradient(circle,rgba(255,179,0,.55),rgba(255,106,0,.22) 55%,transparent 72%);animation:fogDrift1 16s ease-in-out infinite alternate}
-.solar-fog i:nth-child(2){width:48vw;height:48vw;min-width:300px;min-height:300px;inset-inline-end:-10%;top:6%;background:radial-gradient(circle,rgba(229,50,13,.6),rgba(143,16,48,.25) 58%,transparent 74%);animation:fogDrift2 20s ease-in-out infinite alternate}
-.solar-fog i:nth-child(3){width:40vw;height:40vw;min-width:260px;min-height:260px;left:32%;bottom:-26%;background:radial-gradient(circle,rgba(255,122,0,.45),rgba(122,13,2,.18) 60%,transparent 75%);animation:fogDrift1 24s ease-in-out infinite alternate-reverse}
-@keyframes fogDrift1{from{transform:translate(0,0) scale(1);opacity:.75}to{transform:translate(9vw,6vh) scale(1.18);opacity:1}}
-@keyframes fogDrift2{from{transform:translate(0,4vh) scale(1.12);opacity:.9}to{transform:translate(-8vw,-3vh) scale(.94);opacity:.65}}
 
 /* Velia: هيرو تحريري داكن فاخر */
 .hero-ghost{position:absolute;z-index:1;top:7%;inset-inline-end:-1%;font-family:var(--font-display);font-weight:900;font-style:italic;font-size:clamp(5rem,17vw,15rem);line-height:.9;letter-spacing:.01em;color:transparent;-webkit-text-stroke:1.5px rgba(255,190,130,.22);pointer-events:none;user-select:none}
@@ -221,21 +140,6 @@ footer p{color:#d9a98c;font-size:.92rem}
 }
 
 
-/* Vela UI: داشبورد زجاجية داكنة */
-.dash-sec{position:relative;overflow:hidden;background:radial-gradient(100% 90% at 85% 0%,#571004 0%,#250705 48%,#120303 100%);isolation:isolate}
-.dash-sec .solar-fog{opacity:.55;z-index:0}
-.dash-sec .wrap{position:relative;z-index:1}
-.dash{background:linear-gradient(155deg,rgba(255,255,255,.13),rgba(255,255,255,.045) 46%,rgba(229,50,13,.09));border:1px solid rgba(255,205,170,.34);backdrop-filter:blur(24px) saturate(1.25);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 -1px 0 rgba(255,150,80,.14),0 40px 90px rgba(0,0,0,.55),0 0 0 1px rgba(0,0,0,.18)}
-.dash-top{background:linear-gradient(90deg,rgba(255,255,255,.1),rgba(255,255,255,.02));border-bottom:1px solid rgba(255,205,170,.24)}
-.dash-top .mark{box-shadow:0 10px 24px rgba(229,50,13,.5),inset 0 1px 0 rgba(255,255,255,.5)}
-.dash-tabs{background:rgba(10,2,1,.34);border:1px solid rgba(255,205,170,.2);border-radius:999px;padding:4px}
-.dash-tabs button.act{background:var(--grad);border-color:transparent;color:#fff;box-shadow:0 8px 20px rgba(229,50,13,.45)}
-.dash-side{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.015))}
-.dash-side a{border:1px solid transparent}
-.dash-side a.act,.dash-side a:hover{background:linear-gradient(90deg,rgba(229,50,13,.32),rgba(255,179,0,.12));border-color:rgba(255,205,170,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
-.stat,.panel{background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.04));border-color:rgba(255,205,170,.3);backdrop-filter:blur(14px);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 18px 38px rgba(0,0,0,.28)}
-.stat:hover{background:linear-gradient(160deg,rgba(255,255,255,.17),rgba(255,106,0,.1));border-color:rgba(255,205,170,.5)}
-.stat .ic{box-shadow:0 10px 22px rgba(229,50,13,.42),inset 0 1px 0 rgba(255,255,255,.45)}
 
 
 .hero-in{padding-bottom:320px}
@@ -246,14 +150,9 @@ footer p{color:#d9a98c;font-size:.92rem}
 
 /* ===== Winter hero: full-bleed from the very top, clickable bottles ===== */
 .brand-logo{height:44px;width:auto;display:block}
-.side-logo{height:40px;width:auto;display:block}
 .logo-inline{height:1.15em;width:auto;display:inline-block;vertical-align:-.28em}
 .logo-sig{height:54px;width:auto;display:block}
 .sig{display:flex;align-items:center;gap:12px}
-.dash-logo{height:34px;width:auto;display:block}
-.foot-logo{height:52px;width:auto;display:block}
-.copy-line{display:inline-flex;align-items:center;gap:8px}
-.logo-copy{height:22px;width:auto;display:inline-block}
 .story-logo{display:grid;place-items:center;background:radial-gradient(90% 90% at 50% 30%,#7a1204,#2b0705 70%);border-radius:26px;padding:44px 24px}
 .story-logo-img{width:min(420px,84%);height:auto}
 .pack{grid-template-columns:1fr;max-width:820px;margin-inline:auto}
@@ -265,8 +164,6 @@ footer p{color:#d9a98c;font-size:.92rem}
 .winter-logo{position:absolute;top:3.2%;left:50%;transform:translateX(-50%);margin:0;line-height:0;z-index:4;animation:logoDrop .9s cubic-bezier(.22,.9,.3,1) both}
 .winter-logo-img{width:min(340px,52vw);height:auto;filter:drop-shadow(0 10px 26px rgba(90,10,0,.45))}
 @keyframes logoDrop{from{opacity:0;transform:translate(-50%,-26px)}to{opacity:1;transform:translate(-50%,0)}}
-.hero-menu{position:absolute;top:16px;inset-inline-start:16px;z-index:5;width:46px;height:46px;border-radius:14px;border:1px solid rgba(255,255,255,.65);background:rgba(255,255,255,.28);backdrop-filter:blur(10px);color:#12334d;display:grid;place-items:center;cursor:pointer;transition:transform .2s,background .2s}
-.hero-menu:hover{transform:translateY(-2px);background:rgba(255,255,255,.5)}
 .hero-order{position:absolute;top:16px;inset-inline-end:16px;z-index:5;text-decoration:none;font-weight:800;font-size:.92rem;color:#fff;background:var(--grad);padding:11px 20px;border-radius:999px;box-shadow:0 12px 30px rgba(229,50,13,.42);transition:transform .2s}
 .hero-order:hover{transform:translateY(-2px)}
 .bottle-hotspot{position:absolute;top:47.5%;width:13.6%;height:41%;z-index:3;background:transparent;border:0;cursor:pointer;padding:0;border-radius:22px;-webkit-tap-highlight-color:transparent}
@@ -307,16 +204,14 @@ body{background:#a9c6dc;color:var(--ink)}
 body::before{content:"";position:fixed;inset:0;z-index:-2;background:var(--winter) center/cover no-repeat}
 body::after{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(220,238,250,.34),rgba(255,255,255,.18) 45%,rgba(190,220,242,.42));pointer-events:none}
 .logo-bg{background:var(--logo) center/contain no-repeat;aspect-ratio:1002/352}
-.brand-logo,.side-logo,.dash-logo,.foot-logo,.logo-sig,.story-logo-img,.winter-logo-img{display:block}
+.brand-logo,.logo-sig,.story-logo-img,.winter-logo-img{display:block}
 .logo-inline{width:3.27em}
-.logo-copy{width:62px}
 .winter-img{background:var(--winter) center/cover no-repeat}
 .winter-hero{background:transparent}
 .winter-blur{display:none}
 header.site{background:rgba(255,255,255,.42);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);border-bottom:1px solid rgba(255,255,255,.65);box-shadow:0 10px 34px rgba(18,51,77,.16)}
 nav.main a:hover{background:rgba(255,255,255,.55);color:#c22e08}
 .btn-ghost{background:rgba(255,255,255,.4);backdrop-filter:blur(12px);border-color:rgba(255,255,255,.75);color:#10293d}
-aside.sidebar{background:linear-gradient(180deg,rgba(43,7,5,.72),rgba(74,13,6,.66) 55%,rgba(113,21,5,.6));backdrop-filter:blur(22px) saturate(1.25);-webkit-backdrop-filter:blur(22px) saturate(1.25);border-inline-end:1px solid rgba(255,255,255,.35)}
 .names-strip{background:rgba(18,51,77,.42);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-block:1px solid rgba(255,255,255,.5)}
 section{background:transparent}
 .sec-head h2,.pack-sec h2,.story h2{color:#0d2a40;text-shadow:0 2px 18px rgba(255,255,255,.75)}
@@ -325,55 +220,100 @@ section{background:transparent}
 .p-card:hover,.feat:hover{background:rgba(255,255,255,.68)}
 .p-body .mood{color:#c22e08}
 .tag{background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.75);color:#274b63}
-.pack-sec,.dash-sec{background:transparent}
+.pack-sec{background:transparent}
 .pack>div,.story>div:first-child{background:rgba(255,255,255,.5);backdrop-filter:blur(20px) saturate(1.3);-webkit-backdrop-filter:blur(20px) saturate(1.3);border:1px solid rgba(255,255,255,.72);border-radius:28px;padding:34px;box-shadow:0 22px 54px rgba(18,51,77,.22)}
 .story-logo{background:radial-gradient(90% 90% at 50% 30%,rgba(122,18,4,.82),rgba(43,7,5,.78) 70%);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.5)}
 .price{color:#0d2a40}
-.dash-sec .sec-head h2{color:#0d2a40!important}
-.dash-sec .sec-head p{color:#274b63}
-.dash{background:rgba(16,35,52,.46);backdrop-filter:blur(24px) saturate(1.35);-webkit-backdrop-filter:blur(24px) saturate(1.35);border:1px solid rgba(255,255,255,.55);box-shadow:0 28px 70px rgba(18,51,77,.35)}
-.panel,.stat{background:rgba(255,255,255,.14);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.38)}
-footer{background:rgba(14,32,48,.55);backdrop-filter:blur(24px) saturate(1.3);-webkit-backdrop-filter:blur(24px) saturate(1.3);border-top:1px solid rgba(255,255,255,.55)}
-.foot-marquee{background:rgba(255,255,255,.10)}
 .float-order{box-shadow:0 16px 40px rgba(229,50,13,.5)}
 @media (prefers-color-scheme:dark){:root{--ink:#10293d;--ink2:#33566e;--line:rgba(255,255,255,.65);--surface:rgba(255,255,255,.55);--glass:rgba(255,255,255,.45)}}
+
+/* ===== Final responsive + bottle clarity pass ===== */
+html,body{max-width:100%;overflow-x:clip}
+body{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+.winter-img{filter:contrast(1.14) saturate(1.20) brightness(1.04)}
+.winter-shade{background:linear-gradient(180deg,rgba(16,38,58,.18),transparent 22%,transparent 100%)}
+.snow{opacity:.5}
+.perfume-detail{max-height:88%;overflow-y:auto}
+@media (max-width:640px){
+  .wrap{padding-inline:16px}
+  section{padding:52px 0}
+  .winter-logo{top:12.5%}
+  .hero-order{top:12px;inset-inline-end:12px}
+  .brand-logo{height:38px}
+  nav.main a.keep{padding:9px 15px!important;font-size:.88rem!important;white-space:nowrap}
+  .pack>div,.story>div:first-child{padding:26px 20px}
+  .story-logo{padding:32px 18px}
+  .specs{gap:10px}
+  .detail-actions{flex-wrap:wrap}
+  .float-order{bottom:calc(14px + env(safe-area-inset-bottom,0px));inset-inline-end:14px;padding:11px 20px}
+}
+@media (max-width:380px){
+  .specs{grid-template-columns:1fr}
+  .winter-hint{font-size:.8rem;padding:7px 14px}
+}
+@media (min-width:1024px){
+  .winter-stage{width:min(100vw,calc(100svh * 0.802))}
+}
+
+/* ===== Christmas winter-batch touches ===== */
+.christmas-garland{position:absolute;top:0;left:0;right:0;height:34px;z-index:4;pointer-events:none;display:flex;justify-content:space-between;padding:0 10px;background:radial-gradient(ellipse 70px 22px at 8% -8px,rgba(18,84,52,.85),transparent 70%),radial-gradient(ellipse 90px 24px at 32% -10px,rgba(18,84,52,.75),transparent 70%),radial-gradient(ellipse 90px 24px at 58% -10px,rgba(18,84,52,.75),transparent 70%),radial-gradient(ellipse 90px 24px at 84% -10px,rgba(18,84,52,.85),transparent 70%)}
+.christmas-garland i{width:9px;height:9px;margin-top:13px;border-radius:50%;background:#ff3b30;box-shadow:0 0 10px 3px rgba(255,59,48,.75);animation:xmasTwinkle 1.8s ease-in-out infinite alternate}
+.christmas-garland i:nth-child(3n+2){background:#ffd60a;box-shadow:0 0 10px 3px rgba(255,214,10,.75);animation-delay:.45s;margin-top:18px}
+.christmas-garland i:nth-child(3n){background:#30d158;box-shadow:0 0 10px 3px rgba(48,209,88,.75);animation-delay:.9s;margin-top:11px}
+@keyframes xmasTwinkle{from{opacity:.45;transform:scale(.82)}to{opacity:1;transform:scale(1.12)}}
+.winter-batch-badge{display:inline-flex;align-items:center;gap:10px;max-width:100%;flex-wrap:wrap;background:linear-gradient(120deg,rgba(14,74,45,.92),rgba(122,13,2,.92));color:#fff;border:1px solid rgba(255,214,10,.75);border-radius:999px;padding:8px 16px;margin-bottom:16px;font-weight:700;box-shadow:0 12px 30px rgba(18,51,77,.28)}
+.winter-batch-badge svg{width:22px;height:22px;fill:#7be495;flex:none;filter:drop-shadow(0 0 6px rgba(123,228,149,.8))}
+.winter-batch-badge i{width:10px;height:10px;border-radius:50%;background:#ffd60a;box-shadow:0 0 10px 3px rgba(255,214,10,.8);flex:none}
+.xmas-div{position:relative}
+.xmas-div i{position:absolute;top:-4px;width:9px;height:9px;border-radius:50%;background:#ff3b30;box-shadow:0 0 8px 2px rgba(255,59,48,.65)}
+.xmas-div i:nth-child(1){right:4px}.xmas-div i:nth-child(2){right:32px;background:#ffd60a;box-shadow:0 0 8px 2px rgba(255,214,10,.65)}.xmas-div i:nth-child(3){right:60px;background:#30d158;box-shadow:0 0 8px 2px rgba(48,209,88,.65)}
+@media (max-width:640px){.christmas-garland{height:26px;padding:0 4px}.christmas-garland i{width:7px;height:7px;margin-top:10px}.christmas-garland i:nth-child(3n+2){margin-top:14px}.winter-batch-badge{font-size:.9rem;padding:7px 13px}}
+@media (prefers-reduced-motion:reduce){.christmas-garland i{animation:none}}
+
+/* ===== Cinematic intro + Patch 2027 ===== */
+.cinematic-intro{position:fixed;inset:0;z-index:200;display:grid;place-items:center;overflow:hidden;background:radial-gradient(90% 80% at 50% 18%,rgba(255,106,0,.38),transparent 55%),linear-gradient(180deg,#071827 0%,#0d2a40 48%,#3d0a06 115%);color:#fff;cursor:pointer;animation:introOut .85s ease 3s forwards}
+.cinematic-intro::before{content:"";position:absolute;inset:0;background:var(--winter) center/cover no-repeat;opacity:.34;filter:blur(2px) saturate(1.15);transform:scale(1.08);animation:introZoom 3.4s ease both}
+.cinematic-intro::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 35%,rgba(0,0,0,.55) 100%)}
+.intro-center{position:relative;z-index:2;text-align:center;padding:24px;animation:introIn 1.5s cubic-bezier(.22,.9,.3,1) both}
+.intro-logo{display:block;width:min(520px,82vw);margin-inline:auto;filter:drop-shadow(0 18px 42px rgba(0,0,0,.55))}
+.intro-patch{margin-top:22px;font-size:clamp(2rem,8vw,4.6rem);font-weight:900;letter-spacing:.16em;line-height:1;background:linear-gradient(92deg,#ffd60a,#ff6a00,#e5320d);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+.intro-sub{margin-top:12px;font-size:clamp(1rem,3.6vw,1.35rem);font-weight:800;color:#ffe9d6}
+.intro-lights{position:absolute;top:0;left:0;right:0;z-index:2;display:flex;justify-content:space-between;padding:14px 18px}
+.intro-lights i{width:10px;height:10px;border-radius:50%;background:#ff3b30;box-shadow:0 0 14px 4px rgba(255,59,48,.8);animation:xmasTwinkle 1.6s ease-in-out infinite alternate}
+.intro-lights i:nth-child(3n+2){background:#ffd60a;box-shadow:0 0 14px 4px rgba(255,214,10,.8);animation-delay:.4s}
+.intro-lights i:nth-child(3n){background:#30d158;box-shadow:0 0 14px 4px rgba(48,209,88,.8);animation-delay:.8s}
+.intro-skip{position:absolute;bottom:calc(22px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);z-index:2;font-size:.85rem;font-weight:700;color:rgba(255,255,255,.82);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:7px 16px;background:rgba(255,255,255,.10);backdrop-filter:blur(8px)}
+.cinematic-intro.done{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .55s ease,visibility .55s}
+@keyframes introIn{from{opacity:0;transform:translateY(34px) scale(.94);filter:blur(8px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes introZoom{from{transform:scale(1.16)}to{transform:scale(1.04)}}
+@keyframes introOut{to{opacity:0;visibility:hidden;pointer-events:none}}
+.patch-2027{position:absolute;top:16.5%;left:50%;transform:translateX(-50%);z-index:4;display:flex;align-items:center;gap:10px;white-space:nowrap;background:linear-gradient(120deg,rgba(14,74,45,.88),rgba(122,13,2,.88));color:#fff;border:1px solid rgba(255,214,10,.8);border-radius:999px;padding:7px 16px;box-shadow:0 12px 30px rgba(18,51,77,.32);backdrop-filter:blur(10px)}
+.patch-2027 .lat{font-weight:900;letter-spacing:.14em;color:#ffd60a}
+.patch-2027 b{font-size:.92rem}
+@media (max-width:640px){.patch-2027{top:27%;padding:6px 13px;font-size:.85rem}.intro-lights{padding:12px 10px}.intro-lights i{width:8px;height:8px}}
+@media (prefers-reduced-motion:reduce){.cinematic-intro{display:none}.intro-center,.cinematic-intro::before{animation:none}}
 </style>
 </head>
 <body>
-<div class="scrim" id="scrim"></div>
-<aside class="sidebar" id="sidebar" aria-label="القائمة الجانبية">
-  <div class="side-head">
-    <span class="side-logo logo-bg" role="img" aria-label="شعار البراند"></span>
-    <button class="side-close" id="closeSide" aria-label="قفل القائمة">✕</button>
+<div class="cinematic-intro" id="cinematicIntro" role="presentation" aria-hidden="true">
+  <div class="intro-lights"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="intro-center">
+    <span class="intro-logo logo-bg"></span>
+    <div class="intro-patch lat">PATCH 2027</div>
+    <div class="intro-sub">باتش شتوي · إصدار الكريسماس</div>
   </div>
-  <div class="side-label">المتجر</div>
-  <nav class="side-nav">
-    <a href="#top" class="act">الرئيسية</a>
-    <a href="#perfumes">العطور الخمسة</a>
-    <a href="#pack">باكدج التيسترات</a>
-    <a href="#story">حكاية البراند</a>
-  </nav>
-  <div class="side-label">الإدارة</div>
-  <nav class="side-nav">
-    <a href="#dashboard">لوحة التحكم</a>
-    <a href="#dashboard" data-tab-link="team">الفريق</a>
-    <a href="#dashboard" data-tab-link="tasks">المهام</a>
-  </nav>
-  <div class="side-foot">
-    <div class="ava">A</div>
-    <div><b>إيميل الشركة</b><span>للتواصل والحجز</span></div>
-  </div>
-</aside>
-
+  <div class="intro-skip">دوس للتخطي</div>
+</div>
 <main>
   <section class="winter-hero" id="top" aria-label="العطور الخمسة في التلج — دوس على أي إزازة عشان تشوف تفاصيلها">
     <div class="winter-blur" aria-hidden="true"></div>
     <div class="winter-stage">
       <div class="winter-img" role="img" aria-label="خمس إزازات تيستر بغطا أسود وليبل أبيض واقفين في التلج: Alba وLuna وNero وVia وOro"></div>
       <div class="winter-shade" aria-hidden="true"></div>
+      <div class="christmas-garland" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
       <div class="snow" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-      <button type="button" class="hero-menu" data-open-side aria-label="فتح القائمة"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
       <h1 class="winter-logo"><span class="winter-logo-img logo-bg" role="img" aria-label="شعار البراند"></span></h1>
+      <div class="patch-2027" aria-label="باتش شتوي 2027"><span class="lat">PATCH 2027</span><b>باتش شتوي</b></div>
       <a class="hero-order" href="#pack">اطلب الباكدج</a>
       <button type="button" class="bottle-hotspot" style="left:8.2%" data-name="Alba" data-mood="فجر نضيف ومشرق" data-desc="بداية اليوم الصح: إحساس نضافة وانتعاش يفتح النفس ويصحّي الحواس." aria-label="تفاصيل عطر Alba"><span class="hotspot-blur" aria-hidden="true"></span><span class="hotspot-tri" aria-hidden="true"></span><span class="hotspot-chip">Alba</span></button><button type="button" class="bottle-hotspot" style="left:26.2%" data-name="Luna" data-mood="ليل هادي وغامض" data-desc="هدوء الليل في إزازة: ناعم، قريب من الجلد، وبيسيب أثر من غير ما يزعّق." aria-label="تفاصيل عطر Luna"><span class="hotspot-blur" aria-hidden="true"></span><span class="hotspot-tri" aria-hidden="true"></span><span class="hotspot-chip">Luna</span></button><button type="button" class="bottle-hotspot" style="left:44.2%" data-name="Nero" data-mood="أسود جريء وحاسم" data-desc="الأقوى حضورًا في الخمسة: تقيل وواثق، ومصمم للي بيدخل المكان ويتعرف." aria-label="تفاصيل عطر Nero"><span class="hotspot-blur" aria-hidden="true"></span><span class="hotspot-tri" aria-hidden="true"></span><span class="hotspot-chip">Nero</span></button><button type="button" class="bottle-hotspot" style="left:62.2%" data-name="Via" data-mood="طريق مفتوح وحركة" data-desc="عطر المشاوير والخروجات: خفيف على الروح ونشيط، صاحبك طول اليوم." aria-label="تفاصيل عطر Via"><span class="hotspot-blur" aria-hidden="true"></span><span class="hotspot-tri" aria-hidden="true"></span><span class="hotspot-chip">Via</span></button><button type="button" class="bottle-hotspot" style="left:80.2%" data-name="Oro" data-mood="دهب دافي وفخم" data-desc="دفا الدهب ولمعته: إحساس غني ومناسبات، وختام شيك لأي يوم مهم." aria-label="تفاصيل عطر Oro"><span class="hotspot-blur" aria-hidden="true"></span><span class="hotspot-tri" aria-hidden="true"></span><span class="hotspot-chip">Oro</span></button>
       <p class="winter-hint">دوس على أي إزازة ▽</p>
@@ -393,15 +333,11 @@ footer{background:rgba(14,32,48,.55);backdrop-filter:blur(24px) saturate(1.3);-w
   </section>
 <header class="site">
   <div class="wrap header-in">
-    <button class="icon-btn" data-open-side aria-label="فتح القائمة الجانبية">
-      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
-    </button>
     <a class="brand" href="#top" aria-label="الرئيسية"><span class="brand-logo logo-bg" role="img" aria-label="شعار البراند"></span></a>
     <nav class="main">
       <a href="#perfumes">العطور</a>
       <a href="#pack">الباكدج</a>
       <a href="#story">حكايتنا</a>
-      <a href="#dashboard">لوحة التحكم</a>
       <a class="keep btn btn-fire" style="padding:10px 20px;font-size:.92rem" href="#pack">اطلب الباكدج</a>
     </nav>
   </div>
@@ -443,7 +379,8 @@ footer{background:rgba(14,32,48,.55);backdrop-filter:blur(24px) saturate(1.3);-w
   <section class="pack-sec" id="pack">
     <div class="wrap pack">
       <div class="reveal">
-        <h2>باكدج التجربة — <span class="lat" style="font-style:italic">Discovery Pack</span></h2>
+        <div class="winter-batch-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l4.5 6h-2.7L18 13h-3.4L19 18H5l4.4-5H6l4.2-5H7.5L12 2z"/><rect x="11" y="18" width="2" height="4" rx=".6"/></svg><span><b>باتش شتوي 2027</b> · Patch 2027 · إصدار الكريسماس المحدود</span><i></i></div>
+          <h2>باكدج التجربة — <span class="lat" style="font-style:italic">Discovery Pack</span></h2>
         <p>بدل ما تشتري عطر كامل على العمياني، جرّب الخمسة الأول. كل إزازة بنفس شكل التيستر اللي شفته فوق، جاهزة تتجرب على الجلد كذا يوم لحد ما تحسم اختيارك.</p>
         <div class="specs">
           <div class="spec"><b>5 تيسترات</b><span>Alba · Luna · Nero · Via · Oro</span></div>
@@ -500,144 +437,22 @@ footer{background:rgba(14,32,48,.55);backdrop-filter:blur(24px) saturate(1.3);-w
       <div class="reveal story-logo"><span class="story-logo-img logo-bg" role="img" aria-label="شعار البراند"></span></div>
     </div>
   </section>
-
-  <section class="dash-sec" id="dashboard">
-    <div class="solar-fog" aria-hidden="true"><i></i><i></i><i></i></div>
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <h2 style="color:#fff">لوحة تحكم <span class="logo-inline logo-bg" role="img" aria-label="شعار البراند"></span></h2>
-        <p>نفس ستايل الداشبورد والسايدبار اللي اخترته — نظرة سريعة على البراند والفريق وخطة الإطلاق.</p>
-        <div class="tri-div"></div>
-      </div>
-      <div class="dash reveal">
-        <div class="dash-top">
-          <div class="mark">A</div>
-          <span class="dash-logo logo-bg" role="img" aria-label="شعار البراند"></span>
-          <div class="dash-tabs" role="tablist">
-            <button class="act" data-tab="overview">نظرة عامة</button>
-            <button data-tab="team">الفريق</button>
-            <button data-tab="tasks">المهام</button>
-          </div>
-        </div>
-        <div class="dash-body">
-          <nav class="dash-side">
-            <a class="act" data-tab-link="overview">▦ نظرة عامة</a>
-            <a data-tab-link="team">◉ الفريق</a>
-            <a data-tab-link="tasks">☰ المهام</a>
-            <a href="#perfumes">✦ العطور</a>
-            <a href="#pack">▣ الباكدج</a>
-          </nav>
-          <div class="dash-main">
-            <div class="pane act" id="pane-overview">
-              <div class="stats">
-                <div class="stat"><div class="row"><div><p>العطور في المجموعة</p><h3><span class="count" data-to="5">5</span></h3><span class="chg">▲ المجموعة الأولى كاملة</span></div><div class="ic">✦</div></div></div>
-                <div class="stat"><div class="row"><div><p>أعضاء الفريق الأساسي</p><h3><span class="count" data-to="7">7</span></h3><span class="chg">▲ فريق كامل الأدوار</span></div><div class="ic">◉</div></div></div>
-                <div class="stat"><div class="row"><div><p>أكياس أول دفعة</p><h3><span class="count" data-to="10">10</span></h3><span class="chg">▲ دفعة إطلاق محدودة</span></div><div class="ic">▣</div></div></div>
-                <div class="stat"><div class="row"><div><p>سعر الباكدج</p><h3><span class="count" data-to="100">100</span> ج</h3><span class="chg">▲ 5 × 3 مل</span></div><div class="ic">ج</div></div></div>
-              </div>
-              <div class="dash-grid">
-                <div class="panel">
-                  <h4>خطة الإطلاق <span>— مراحل تجهيز أول دفعة</span></h4>
-                  <svg viewBox="0 0 520 190" width="100%" role="img" aria-label="رسم بياني لمراحل خطة الإطلاق" dir="ltr">
-                    <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffb300"/><stop offset=".5" stop-color="#ff6a00"/><stop offset="1" stop-color="#e5320d"/></linearGradient></defs>
-                    <g stroke="rgba(255,190,140,.18)"><line x1="30" y1="30" x2="500" y2="30"/><line x1="30" y1="75" x2="500" y2="75"/><line x1="30" y1="120" x2="500" y2="120"/><line x1="30" y1="160" x2="500" y2="160"/></g>
-                    <polyline points="40,150 130,128 220,132 310,88 400,70 490,34" fill="none" stroke="url(#lg)" stroke-width="3.5" stroke-linecap="round"/>
-                    <g fill="#ffb300"><circle cx="40" cy="150" r="5"/><circle cx="130" cy="128" r="5"/><circle cx="220" cy="132" r="5"/><circle cx="310" cy="88" r="5"/><circle cx="400" cy="70" r="5"/><circle cx="490" cy="34" r="6"/></g>
-                    <g fill="#ffcdb0" font-size="12" font-family="Avenir Next Arabic, League Spartan, sans-serif"><text x="22" y="182">الهوية</text><text x="112" y="182">التركيبات</text><text x="205" y="182">التغليف</text><text x="292" y="182">المحتوى</text><text x="385" y="182">الحجز</text><text x="462" y="182">الإطلاق</text></g>
-                  </svg>
-                </div>
-                <div class="panel">
-                  <h4>المهام الجارية</h4>
-                  <div class="task-row"><span class="dot" style="background:#ffb300"></span><div><b style="color:#fff">تجهيز أول دفعة</b><br /><span style="color:#ffcdb0;font-size:.84rem">5 لـ 10 أكياس — تغليف كيس شفاف</span></div></div>
-                  <div class="task-row"><span class="dot" style="background:#ff6a00"></span><div><b style="color:#fff">محتوى الإطلاق</b><br /><span style="color:#ffcdb0;font-size:.84rem">صورة الخمسة في التلج جاهزة</span></div></div>
-                  <div class="task-row"><span class="dot" style="background:#7be495"></span><div><b style="color:#fff">قنوات البيع</b><br /><span style="color:#ffcdb0;font-size:.84rem">إنستجرام + إيميل الشركة</span></div></div>
-                </div>
-              </div>
-            </div>
-            <div class="pane" id="pane-team">
-              <div class="panel">
-                <h4>الفريق الأساسي <span>— 7 أدوار، وطول ما مفيش تاسك الفريق بيتعلم</span></h4>
-                <div class="team-row"><div class="ava">س</div><div><b>سليم</b><span>إدارة</span></div><span class="st">بيشتغل</span></div>
-                <div class="team-row"><div class="ava">م</div><div><b>محمود</b><span>عطور</span></div><span class="st">بيشتغل</span></div>
-                <div class="team-row"><div class="ava">ك</div><div><b>كريم</b><span>تصميم ومحتوى</span></div><span class="st">بيشتغل</span></div>
-                <div class="team-row"><div class="ava">ر</div><div><b>رنا</b><span>تسويق ومبيعات</span></div><span class="st learn">بيتعلم</span></div>
-                <div class="team-row"><div class="ava">ع</div><div><b>عمر</b><span>تشغيل وجودة ومخزون</span></div><span class="st">بيشتغل</span></div>
-                <div class="team-row"><div class="ava">ف</div><div><b>فاطمة</b><span>مالية ومشتريات</span></div><span class="st learn">بيتعلم</span></div>
-                <div class="team-row"><div class="ava">م</div><div><b>منى</b><span>خدمة عملاء</span></div><span class="st">بيشتغل</span></div>
-              </div>
-            </div>
-            <div class="pane" id="pane-tasks">
-              <div class="panel">
-                <h4>مهام الإطلاق <span>— الحالة الحالية</span></h4>
-                <div class="task-row"><span class="dot" style="background:#7be495"></span><div><b style="color:#fff">الهوية البصرية</b> — الأحمر الناري معتمد وباطرن المثلثات المقلوبة جاهز.</div></div>
-                <div class="task-row"><span class="dot" style="background:#7be495"></span><div><b style="color:#fff">صورة الخمسة</b> — Alba وLuna وNero وVia وOro بنفس إزازة التيستر، من غير سعر.</div></div>
-                <div class="task-row"><span class="dot" style="background:#ffb300"></span><div><b style="color:#fff">تجهيز الدفعة الأولى</b> — 5 لـ 10 أكياس × (5 تيسترات × 3 مل).</div></div>
-                <div class="task-row"><span class="dot" style="background:#ff6a00"></span><div><b style="color:#fff">فتح الحجز</b> — إنستجرام وإيميل الشركة، والسعر 100 جنيه للباكدج.</div></div>
-                <div class="task-row"><span class="dot" style="background:#c21847"></span><div><b style="color:#fff">اسم تيك توك</b> — الاسم الجديد يتعيّن أول ما تغيير الاسم يتاح.</div></div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
 </main>
-
-<footer>
-  <div class="wave-wrap" aria-hidden="true">
-    <svg viewBox="0 0 2400 70" preserveAspectRatio="none"><path d="M0 40 Q 150 5 300 40 T 600 40 T 900 40 T 1200 40 T 1500 40 T 1800 40 T 2100 40 T 2400 40 V70 H0 Z" fill="#e5320d" opacity=".85"/><path d="M0 48 Q 150 18 300 48 T 600 48 T 900 48 T 1200 48 T 1500 48 T 1800 48 T 2100 48 T 2400 48 V70 H0 Z" fill="#ff6a00" opacity=".55"/></svg>
-  </div>
-  <div class="foot-marquee" aria-hidden="true"><div class="track" id="footTrack">
-    <span>Alba ▽</span><span>Luna ▽</span><span>Nero ▽</span><span>Via ▽</span><span>Oro ▽</span>
-  </div></div>
-  <div class="wrap">
-    <div class="foot-grid">
-      <div>
-        <h5><span class="foot-logo logo-bg" role="img" aria-label="شعار البراند"></span></h5>
-        <p>عطور شرقية بروح فرنسية فورمال من القاهرة. أول إصدار: باكدج 5 تيسترات جاهزين للتجربة وصالحين للشراء العمياني.</p>
-      </div>
-      <div>
-        <h5>روابط سريعة</h5>
-        <ul>
-          <li><a href="#perfumes">العطور الخمسة</a></li>
-          <li><a href="#pack">باكدج التيسترات</a></li>
-          <li><a href="#story">حكاية البراند</a></li>
-          <li><a href="#dashboard">لوحة التحكم</a></li>
-        </ul>
-      </div>
-      <div>
-        <h5>تواصل معانا</h5>
-        <ul>
-          <li><a href="https://www.instagram.com/anbaris_eg" target="_blank" rel="noopener">إنستجرام</a></li>
-          <li><a href="mailto:anbaris.eg@outlook.com">إيميل الشركة</a></li>
-          <li><a href="#top">القاهرة، مصر</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="foot-bottom">
-      <span class="copy-line">© 2026 <span class="logo-copy logo-bg" role="img" aria-label="شعار البراند"></span> — كل الحقوق محفوظة</span>
-      <span>est. 2026 · for fragrances</span>
-    </div>
-  </div>
-</footer>
-
 <a class="btn btn-fire float-order" href="#pack">اطلب الباكدج</a>
 
 <script>
 (function(){
+  var intro=document.getElementById("cinematicIntro");
+  if(intro){
+    var killIntro=function(){ intro.classList.add("done"); setTimeout(function(){ intro.remove(); },650); };
+    intro.addEventListener("click",killIntro);
+    setTimeout(killIntro,3850);
+  }
   // تكرار المسارات المتحركة عشان الحركة تبقى سلسة
-  ["namesTrack","footTrack"].forEach(function(id){
+  ["namesTrack"].forEach(function(id){
     var el=document.getElementById(id); if(el){ el.innerHTML += el.innerHTML; }
   });
-  // السايدبار
-  var side=document.getElementById("sidebar"), scrim=document.getElementById("scrim");
-  function openSide(){ side.classList.add("on"); scrim.classList.add("on"); }
-  function closeSide(){ side.classList.remove("on"); scrim.classList.remove("on"); }
-  document.querySelectorAll("[data-open-side]").forEach(function(b){ b.addEventListener("click", openSide); });
-  document.getElementById("closeSide").addEventListener("click", closeSide);
-  scrim.addEventListener("click", closeSide);
-  side.querySelectorAll("a").forEach(function(a){ a.addEventListener("click", closeSide); });
-  document.addEventListener("keydown", function(e){ if(e.key==="Escape"){ closeSide(); closeDetail(); } });
+  document.addEventListener("keydown", function(e){ if(e.key==="Escape"){ closeDetail(); } });
 
   // تفاصيل كل إزازة في الصورة الثلجية
   var hotspots=[].slice.call(document.querySelectorAll(".bottle-hotspot"));
@@ -665,34 +480,16 @@ footer{background:rgba(14,32,48,.55);backdrop-filter:blur(24px) saturate(1.3);-w
   document.getElementById("detailClose").addEventListener("click",closeDetail);
   document.getElementById("detailNext").addEventListener("click",function(){ showDetail(cur+1); });
   document.getElementById("detailPrev").addEventListener("click",function(){ showDetail(cur-1); });
-  // تبويبات الداشبورد
-  function setTab(name){
-    document.querySelectorAll(".dash-tabs button").forEach(function(b){ b.classList.toggle("act", b.getAttribute("data-tab")===name); });
-    document.querySelectorAll(".dash-side a[data-tab-link]").forEach(function(a){ a.classList.toggle("act", a.getAttribute("data-tab-link")===name); });
-    document.querySelectorAll(".pane").forEach(function(p){ p.classList.toggle("act", p.id==="pane-"+name); });
-  }
-  document.querySelectorAll("[data-tab]").forEach(function(b){ b.addEventListener("click", function(){ setTab(b.getAttribute("data-tab")); }); });
-  document.querySelectorAll("[data-tab-link]").forEach(function(a){ a.addEventListener("click", function(){ setTab(a.getAttribute("data-tab-link")); }); });
-  // ظهور العناصر عند التمرير + عدّادات الداشبورد
-  var counted=false;
-  function runCounters(){
-    if(counted) return; counted=true;
-    document.querySelectorAll(".count").forEach(function(el){
-      var to=+el.getAttribute("data-to"), t0=null;
-      function step(ts){ if(!t0) t0=ts; var p=Math.min((ts-t0)/900,1); el.textContent=Math.round(to*p); if(p<1) requestAnimationFrame(step); }
-      requestAnimationFrame(step);
-    });
-  }
+  // ظهور العناصر عند التمرير
   if("IntersectionObserver" in window){
     var io=new IntersectionObserver(function(es){
       es.forEach(function(en){
-        if(en.isIntersecting){ en.target.classList.add("in"); if(en.target.querySelector(".count") || en.target.id==="dashboard") runCounters(); io.unobserve(en.target); }
+        if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); }
       });
     },{threshold:.15});
     document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
-    var dash=document.getElementById("dashboard"); if(dash) io.observe(dash);
   } else {
-    document.querySelectorAll(".reveal").forEach(function(el){ el.classList.add("in"); }); runCounters();
+    document.querySelectorAll(".reveal").forEach(function(el){ el.classList.add("in"); });
   }
 })();
 </script>
