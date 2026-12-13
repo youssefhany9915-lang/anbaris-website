@@ -172,8 +172,6 @@ section{padding:72px 0}
 .winter-logo{position:absolute;top:3.2%;left:50%;transform:translateX(-50%);margin:0;line-height:0;z-index:4;animation:logoDrop .9s cubic-bezier(.22,.9,.3,1) both}
 .winter-logo-img{width:min(340px,52vw);height:auto;filter:drop-shadow(0 10px 26px rgba(90,10,0,.45))}
 @keyframes logoDrop{from{opacity:0;transform:translate(-50%,-26px)}to{opacity:1;transform:translate(-50%,0)}}
-.hero-order{position:absolute;top:16px;inset-inline-end:16px;z-index:5;text-decoration:none;font-weight:800;font-size:.92rem;color:#fff;background:var(--grad);padding:11px 20px;border-radius:999px;box-shadow:0 12px 30px rgba(229,50,13,.42);transition:transform .2s}
-.hero-order:hover{transform:translateY(-2px)}
 .bottle-hotspot{position:absolute;top:47.5%;width:13.6%;height:41%;z-index:3;background:transparent;border:0;cursor:pointer;padding:0;border-radius:22px;-webkit-tap-highlight-color:transparent}
 /* No frame: a small pure-white shining triangle points at each bottle */
 .bottle-hotspot{outline:none}
@@ -203,7 +201,6 @@ section{padding:72px 0}
 .detail-actions{display:flex;align-items:center;justify-content:center;gap:10px}
 .detail-nav{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:#fff;color:var(--ink);font-size:1.5rem;cursor:pointer;line-height:1;transition:transform .2s,border-color .2s}
 .detail-nav:hover{transform:scale(1.08);border-color:var(--fire)}
-@media (max-width:640px){.winter-logo-img{width:min(250px,54vw)}.hero-order{padding:9px 15px;font-size:.85rem}.perfume-detail{bottom:7%;padding:20px 18px 18px}.perfume-detail h2{font-size:2rem}.winter-hint{font-size:.85rem}}
 @media (prefers-reduced-motion:reduce){.snow i,.winter-hint,.winter-logo,.hotspot-tri{animation:none}.perfume-detail{transition:none}}
 
 /* ===== Glass site over the winter background ===== */
@@ -242,11 +239,11 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 .winter-shade{background:linear-gradient(180deg,rgba(16,38,58,.18),transparent 22%,transparent 100%)}
 .snow{opacity:.5}
 .perfume-detail{max-height:88%;overflow-y:auto}
+@media (max-width:640px){.winter-logo-img{width:min(250px,54vw)}.perfume-detail{bottom:7%;padding:20px 18px 18px}.perfume-detail h2{font-size:2rem}.winter-hint{font-size:.85rem}}
 @media (max-width:640px){
   .wrap{padding-inline:16px}
   section{padding:52px 0}
   .winter-logo{top:12.5%}
-  .hero-order{top:12px;inset-inline-end:12px}
   .brand-logo{height:38px}
   nav.main a.keep{padding:9px 15px!important;font-size:.88rem!important;white-space:nowrap}
   .pack>div,.story>div:first-child{padding:26px 20px}
@@ -322,7 +319,6 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
       <div class="snow" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
       <h1 class="winter-logo"><span class="winter-logo-img logo-bg" role="img" aria-label="شعار البراند"></span></h1>
       <div class="patch-2027" aria-label="باتش شتوي 2027"><span class="lat">PATCH 2027</span><b>باتش شتوي</b></div>
-      <a class="hero-order" href="#pack">اطلب الباكدج</a>
       <button type="button" class="bottle-hotspot" style="left:8.2%" data-name="Alba" data-mood="فجر نضيف ومشرق" data-desc="بداية اليوم الصح: إحساس نضافة وانتعاش يفتح النفس ويصحّي الحواس." aria-label="تفاصيل عطر Alba"><span class="hotspot-blur" aria-hidden="true"></span><span class="hotspot-tri" aria-hidden="true"></span><span class="hotspot-chip">Alba</span></button><button type="button" class="bottle-hotspot" style="left:26.2%" data-name="Luna" data-mood="ليل هادي وغامض" data-desc="هدوء الليل في إزازة: ناعم، قريب من الجلد، وبيسيب أثر من غير ما يزعّق." aria-label="تفاصيل عطر Luna"><span class="hotspot-blur" aria-hidden="true"></span><span class="hotspot-tri" aria-hidden="true"></span><span class="hotspot-chip">Luna</span></button><button type="button" class="bottle-hotspot" style="left:44.2%" data-name="Nero" data-mood="أسود جريء وحاسم" data-desc="الأقوى حضورًا في الخمسة: تقيل وواثق، ومصمم للي بيدخل المكان ويتعرف." aria-label="تفاصيل عطر Nero"><span class="hotspot-blur" aria-hidden="true"></span><span class="hotspot-tri" aria-hidden="true"></span><span class="hotspot-chip">Nero</span></button><button type="button" class="bottle-hotspot" style="left:62.2%" data-name="Via" data-mood="طريق مفتوح وحركة" data-desc="عطر المشاوير والخروجات: خفيف على الروح ونشيط، صاحبك طول اليوم." aria-label="تفاصيل عطر Via"><span class="hotspot-blur" aria-hidden="true"></span><span class="hotspot-tri" aria-hidden="true"></span><span class="hotspot-chip">Via</span></button><button type="button" class="bottle-hotspot" style="left:80.2%" data-name="Oro" data-mood="دهب دافي وفخم" data-desc="دفا الدهب ولمعته: إحساس غني ومناسبات، وختام شيك لأي يوم مهم." aria-label="تفاصيل عطر Oro"><span class="hotspot-blur" aria-hidden="true"></span><span class="hotspot-tri" aria-hidden="true"></span><span class="hotspot-chip">Oro</span></button>
       <p class="winter-hint">دوس على أي إزازة ▽</p>
       <div class="perfume-detail" id="perfumeDetail" role="dialog" aria-modal="false" aria-hidden="true" aria-labelledby="detailName">
@@ -346,7 +342,6 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
       <a href="#perfumes">العطور</a>
       <a href="#pack">الباكدج</a>
       <a href="#story">حكايتنا</a>
-      <a class="keep btn btn-fire" style="padding:10px 20px;font-size:.92rem" href="#pack">اطلب الباكدج</a>
     </nav>
   </div>
 </header>
