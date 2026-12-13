@@ -71,6 +71,9 @@ h1{font-family:var(--font-display);font-size:clamp(2.2rem,6vw,4.2rem);line-heigh
 .pay-badge.vodafone-badge{background:#e60000}
 .pay-badge .pay-mark{display:inline-grid;place-items:center;width:22px;height:22px;border:2px solid rgba(255,255,255,.92);border-radius:50%;font-size:.78rem;font-weight:900}
 .pay-badge.instapay-badge .pay-mark{border-radius:7px;background:rgba(255,255,255,.18)}
+.pay-number{font-family:var(--font-lat);font-size:1.12rem;font-weight:900;color:var(--ink);letter-spacing:.04em;direction:ltr}
+.copy-number{border:1px solid #f2b8b8;background:#fff;color:#c40000;border-radius:999px;padding:7px 14px;font-family:var(--font-ar);font-size:.86rem;font-weight:900;cursor:pointer;min-height:36px}
+.copy-number:active{transform:scale(.97)}
 @media(max-width:560px){.options.payment-options{grid-template-columns:1fr 1fr}.options.payment-options .payment-choice:first-child{grid-column:1/-1}.payment-choice{min-height:104px!important}.pay-badge{width:100%;padding-inline:8px;font-size:.94rem}}
 .badge{display:inline-block;background:var(--fire);color:#fff;border-radius:999px;padding:2px 9px;font-size:.75rem;font-weight:900;margin-bottom:5px}
 .summary{background:var(--soft);border:1px solid var(--line);border-radius:20px;padding:16px 18px;margin:20px 0}
@@ -282,7 +285,8 @@ footer p{color:#dbe4e8;margin:0 0 12px}
                 <label class="choice payment-choice">
                   <input type="radio" name="payment" value="vodafone_cash" />
                   <span class="pay-badge vodafone-badge" dir="ltr" aria-label="Vodafone Cash"><span class="pay-mark" aria-hidden="true">V</span>Vodafone Cash</span>
-                  <small>تفاصيل التحويل بتتبعت عند تأكيد الطلب</small>
+                  <span class="pay-number" dir="ltr">01070637593</span>
+                  <button class="copy-number" type="button" data-copy="01070637593" aria-label="نسخ رقم فودافون كاش 01070637593">نسخ الرقم</button>
                 </label>
               </div>
             </div>
@@ -360,6 +364,22 @@ footer p{color:#dbe4e8;margin:0 0 12px}
   });
   renderSummary();
 
+  document.querySelectorAll("[data-copy]").forEach(function(btn){
+    btn.addEventListener("click",async function(e){
+      e.preventDefault(); e.stopPropagation();
+      var value=btn.getAttribute("data-copy"), original=btn.textContent;
+      try{
+        if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(value);}
+        else{
+          var ta=document.createElement("textarea"); ta.value=value; ta.style.position="fixed"; ta.style.opacity="0";
+          document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove();
+        }
+        btn.textContent="اتنسخ ✓";
+      }catch(err){btn.textContent=value;}
+      setTimeout(function(){btn.textContent=original;},1800);
+    });
+  });
+
   function setError(id,msg){
     var el=document.querySelector('[data-error-for="'+id+'"]'); if(el) el.textContent=msg||"";
     var input=document.getElementById(id); if(input) input.setAttribute("aria-invalid",msg?"true":"false");
@@ -383,7 +403,7 @@ footer p{color:#dbe4e8;margin:0 0 12px}
     if(!ok){formError.textContent="راجع البيانات اللي عليها تنبيه وكملها.";return;}
 
     var pack=currentPack(), purpose=selected("purpose"), experience=selected("experience"), payment=selected("payment");
-    var paymentLabels={cod:"الدفع عند الاستلام",instapay:"InstaPay — تفاصيل التحويل عند تأكيد الطلب",vodafone_cash:"Vodafone Cash — تفاصيل التحويل عند تأكيد الطلب"};
+    var paymentLabels={cod:"الدفع عند الاستلام",instapay:"InstaPay — تفاصيل التحويل عند تأكيد الطلب",vodafone_cash:"Vodafone Cash — 01070637593"};
     var paymentLabel=paymentLabels[payment]||payment;
     var giftMessage=purpose==="هدية"?document.getElementById("giftMessage").value.trim():"";
     var customerNotes=document.getElementById("notes").value.trim();
@@ -436,7 +456,7 @@ footer p{color:#dbe4e8;margin:0 0 12px}
 
     var box=document.getElementById("orderSuccess");
     box.innerHTML='<h3>طلبك اتسجل على الموقع</h3><div>رقم الطلب:</div><span class="order-code">'+esc(code)+'</span>'
-      +'<p><b>'+esc(name)+'</b> · '+esc(phone)+'<br />'+esc(pack.label)+' · '+esc(purpose)+' · '+esc(experience)+'<br />الإجمالي قبل الشحن: <b>'+money(pack.price)+'</b> · '+esc(payment)+'</p>'
+      +'<p><b>'+esc(name)+'</b> · '+esc(phone)+'<br />'+esc(pack.label)+' · '+esc(purpose)+' · '+esc(experience)+'<br />الإجمالي قبل الشحن: <b>'+money(pack.price)+'</b> · '+esc(paymentLabel)+'</p>'
       +'<p>هنأكد معاك الشحن وموعد التوصيل قبل تنفيذ الطلب. احتفظ برقم الطلب للمتابعة.</p>'
       +'<a class="btn btn-fire" href="track.html?code='+encodeURIComponent(code)+'">تتبع حالة الطلب</a>';
     box.classList.add("show");
